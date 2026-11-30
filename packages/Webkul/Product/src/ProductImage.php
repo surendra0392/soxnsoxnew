@@ -130,11 +130,13 @@ class ProductImage
             ];
         }
 
+        $version = @filemtime(storage_path('app/public/'.$path)) ?: '3';
+
         return [
-            'small_image_url' => url('cache/small/'.$path).'?v=2',
-            'medium_image_url' => url('cache/medium/'.$path).'?v=2',
-            'large_image_url' => url('cache/large/'.$path).'?v=2',
-            'original_image_url' => url('cache/original/'.$path),
+            'small_image_url' => url('cache/small/'.$path).'?v='.$version,
+            'medium_image_url' => url('cache/medium/'.$path).'?v='.$version,
+            'large_image_url' => url('cache/large/'.$path).'?v='.$version,
+            'original_image_url' => url('cache/original/'.$path).'?v='.$version,
         ];
     }
 
