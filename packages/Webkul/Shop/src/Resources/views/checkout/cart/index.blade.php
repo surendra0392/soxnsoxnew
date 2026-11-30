@@ -176,11 +176,11 @@
                                             <!-- Item Image -->
                                             <a
                                                 :href="'{{ route('shop.products.view', ['category' => 'socks', 'slug' => ':slug']) }}'.replace(':slug', item.product_url_key)"
-                                                class="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#f8fafc] border border-soxnsox-border/70 overflow-hidden flex items-center justify-center"
+                                                class="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-soxnsox-border/70 overflow-hidden flex items-center justify-center"
                                             >
                                                 <img
                                                     :src="item.base_image?.small_image_url"
-                                                    class="w-full h-full object-cover"
+                                                    class="w-full h-full object-contain scale-[1.02]"
                                                     :alt="item.name"
                                                 />
                                             </a>

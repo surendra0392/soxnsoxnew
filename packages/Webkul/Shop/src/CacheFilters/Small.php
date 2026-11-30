@@ -22,13 +22,13 @@ class Small
         if (Str::contains(url()->current(), '/product')) {
             $width = core()->getConfigData('catalog.products.cache_small_image.width')
                 ? core()->getConfigData('catalog.products.cache_small_image.width')
-                : 100;
+                : 160;
 
             $height = core()->getConfigData('catalog.products.cache_small_image.height')
                 ? core()->getConfigData('catalog.products.cache_small_image.height')
-                : 100;
+                : 160;
 
-            return $image->cover((int) $width, (int) $height);
+            return $image->scaleDown((int) $width, (int) $height);
         } elseif (Str::contains(url()->current(), '/category')) {
             return $image->cover(80, 80);
         } elseif (Str::contains(url()->current(), '/attribute_option')) {

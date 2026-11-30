@@ -18,9 +18,9 @@
             <div class="flex items-start gap-3 min-w-0">
                 {!! view_render_event('bagisto.shop.checkout.onepage.summary.item_image.before') !!}
 
-                <div class="shrink-0 w-12 h-12 rounded-xl bg-[#f8fafc] border border-soxnsox-border/70 overflow-hidden flex items-center justify-center">
+                <div class="shrink-0 w-12 h-12 rounded-xl bg-white border border-soxnsox-border/70 overflow-hidden flex items-center justify-center">
                     <img
-                        class="w-full h-full object-cover"
+                        class="w-full h-full object-contain scale-[1.02]"
                         :src="item.base_image?.small_image_url"
                         :alt="item.name"
                     />

@@ -131,9 +131,9 @@ class ProductImage
         }
 
         return [
-            'small_image_url' => url('cache/small/'.$path),
-            'medium_image_url' => url('cache/medium/'.$path),
-            'large_image_url' => url('cache/large/'.$path),
+            'small_image_url' => url('cache/small/'.$path).'?v=2',
+            'medium_image_url' => url('cache/medium/'.$path).'?v=2',
+            'large_image_url' => url('cache/large/'.$path).'?v=2',
             'original_image_url' => url('cache/original/'.$path),
         ];
     }

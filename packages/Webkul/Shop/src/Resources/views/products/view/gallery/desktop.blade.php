@@ -10,7 +10,7 @@
 
         <!-- Actual Main Media Frame -->
         <div
-            class="relative aspect-square w-full rounded-2xl bg-[#f8fafc] border border-soxnsox-border/80 overflow-hidden shadow-soxnsox-subtle p-3 flex items-center justify-center group"
+            class="relative aspect-square w-full rounded-2xl bg-white border border-soxnsox-border/80 overflow-hidden shadow-soxnsox-subtle flex items-center justify-center group"
             v-show="! isMediaLoading"
         >
             <!-- Bamboo Badge Overlay -->
@@ -54,12 +54,12 @@
 
             <!-- Main Image -->
             <img
-                class="w-full h-full object-cover rounded-xl cursor-zoom-in transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                class="w-full h-full object-contain scale-[1.01] cursor-zoom-in"
                 :src="baseFile.path"
                 v-if="baseFile.type == 'image' && baseFile.path"
                 alt="{{ $product->name }}"
-                width="660"
-                height="660"
+                width="800"
+                height="800"
                 tabindex="0"
                 @click="isImageZooming = !isImageZooming"
                 @load="onMediaLoad()"
@@ -74,7 +74,7 @@
             >
                 <video
                     controls
-                    class="w-full h-full object-cover rounded-xl"
+                    class="w-full h-full object-contain rounded-xl"
                     alt="{{ $product->name }}"
                     @click="isImageZooming = !isImageZooming"
                     @loadeddata="onMediaLoad()"
@@ -135,12 +135,12 @@
 
                     <div
                         v-else
-                        :class="`gallery-thumb-item relative aspect-square w-[80px] h-[80px] shrink-0 cursor-pointer rounded-xl overflow-hidden border bg-[#f8fafc] transition-all duration-200 ${isActiveMedia(index) ? 'border-2 border-soxnsox-teal ring-2 ring-soxnsox-teal/20 shadow-sm scale-105' : 'border-soxnsox-border/80 hover:border-soxnsox-teal/50 opacity-80 hover:opacity-100'}`"
+                        :class="`gallery-thumb-item relative aspect-square w-[80px] h-[80px] shrink-0 cursor-pointer rounded-xl overflow-hidden border bg-white transition-all duration-200 ${isActiveMedia(index) ? 'border-2 border-soxnsox-teal ring-2 ring-soxnsox-teal/20 shadow-sm scale-105' : 'border-soxnsox-border/80 hover:border-soxnsox-teal/50 opacity-80 hover:opacity-100'}`"
                         tabindex="0"
                         @click="change(media, index)"
                     >
                         <img
-                            class="w-full h-full object-cover"
+                            class="w-full h-full object-contain scale-[1.02]"
                             :src="media.small_image_url"
                             alt="{{ $product->name }}"
                             width="80"

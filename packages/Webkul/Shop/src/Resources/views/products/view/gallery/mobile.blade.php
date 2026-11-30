@@ -34,7 +34,7 @@
                     ref="sliderContainer"
                 >
                     <div
-                        class="grid w-full shrink-0 content-center bg-white"
+                        class="grid w-full shrink-0 content-center overflow-hidden bg-white"
                         v-for="(media, index) in options"
                         ref="slide"
                     >
@@ -54,7 +54,7 @@
 
                         <template v-else>
                             <img
-                                class="aspect-square w-full object-contain bg-white rounded-xl select-none transition-transform duration-300 ease-in-out"
+                                class="aspect-square w-full object-contain bg-white scale-[1.01] select-none"
                                 :src="media.large_image_url"
                                 alt="{{ $product->name }}"
                             />

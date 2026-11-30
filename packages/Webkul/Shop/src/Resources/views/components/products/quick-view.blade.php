@@ -52,7 +52,7 @@
                                         <img
                                             :src="activeImage || product.base_image?.large_image_url || product.base_image?.medium_image_url"
                                             :alt="product.name"
-                                            class="h-full w-full object-contain bg-white transition-all duration-300"
+                                            class="h-full w-full object-contain scale-[1.01] bg-white transition-all duration-300"
                                         />
 
                                         <!-- Badges -->
@@ -81,14 +81,14 @@
                                             v-for="(img, idx) in (quickGalleryImages.length ? quickGalleryImages : product.gallery_images)"
                                             :key="idx"
                                             type="button"
-                                            class="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all cursor-pointer"
+                                            class="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white transition-all cursor-pointer"
                                             :class="activeImage === (img.large_image_url || img.medium_image_url) ? 'border-[#2ca7a3] ring-2 ring-[#2ca7a3]/20' : 'border-slate-200 opacity-70 hover:opacity-100'"
                                             @click="activeImage = img.large_image_url || img.medium_image_url"
                                         >
                                             <img
                                                 :src="img.small_image_url || img.medium_image_url"
                                                 :alt="product.name"
-                                                class="h-full w-full object-cover"
+                                                class="h-full w-full object-contain scale-[1.02]"
                                             />
                                         </button>
                                     </div>

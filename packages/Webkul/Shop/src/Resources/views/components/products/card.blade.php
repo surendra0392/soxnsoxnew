@@ -64,7 +64,7 @@
 
             <div>
                 <!-- Image Stage with Light Shimmer Sheen on Hover -->
-                <div class="relative w-full aspect-square overflow-hidden bg-[#f8fafc] shrink-0 before:absolute before:inset-0 before:-translate-x-full group-hover:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:pointer-events-none before:z-[3]">
+                <div class="relative w-full aspect-square overflow-hidden bg-white shrink-0 before:absolute before:inset-0 before:-translate-x-full group-hover:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:pointer-events-none before:z-[3]">
                     {!! view_render_event('bagisto.shop.components.products.card.image.before') !!}
 
                     <!-- Product Image -->
@@ -74,7 +74,7 @@
                         class="block w-full h-full"
                     >
                         <x-shop::media.images.lazy
-                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            class="w-full h-full object-contain scale-[1.01] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                             ::src="product.base_image?.medium_image_url"
                             ::srcset="product.base_image ? `
                                 ${product.base_image.small_image_url} 150w,
@@ -267,7 +267,7 @@
             <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#2ca7a3] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
 
             <!-- Image Stage with Light Shimmer Sheen on Hover -->
-            <div class="relative w-full max-w-[180px] sm:max-w-[200px] aspect-square overflow-hidden rounded-xl sm:rounded-2xl bg-[#f8fafc] shrink-0 before:absolute before:inset-0 before:-translate-x-full group-hover:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:pointer-events-none before:z-[3]">
+            <div class="relative w-full max-w-[180px] sm:max-w-[200px] aspect-square overflow-hidden rounded-xl sm:rounded-2xl bg-white shrink-0 before:absolute before:inset-0 before:-translate-x-full group-hover:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:pointer-events-none before:z-[3]">
                 {!! view_render_event('bagisto.shop.components.products.card.image.before') !!}
 
                 <a
@@ -276,7 +276,7 @@
                     class="block w-full h-full"
                 >
                     <x-shop::media.images.lazy
-                        class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        class="w-full h-full object-contain scale-[1.01] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                         ::src="product.base_image?.medium_image_url"
                         ::key="product.id"
                         ::index="product.id"

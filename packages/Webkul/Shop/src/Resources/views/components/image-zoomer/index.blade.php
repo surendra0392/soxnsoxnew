@@ -33,45 +33,90 @@
                     leave-to-class="opacity-0 scale-95 translate-y-4"
                 >
                     <div
-                        class="fixed inset-0 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+                        class="fixed inset-0 flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
                         style="position: fixed; inset: 0; z-index: 9999;"
                         @click.self="toggle"
                     >
-                        <!-- Modal Frame with Visible Overflow for Close Button -->
+                        <!-- Modal Frame -->
                         <div
-                            class="relative w-full max-w-3xl my-auto"
+                            class="relative w-full my-auto"
+                            style="max-width: min(94vw, calc(94vh - 130px), 780px);"
                             role="dialog"
                             aria-modal="true"
                         >
                             <!-- Modal Card Body -->
-                            <div class="relative z-10 w-full rounded-3xl bg-white border border-[#e5e7eb] shadow-2xl p-5 sm:p-7 flex flex-col items-center gap-4">
-                                <!-- Main Image Stage -->
+                            <div class="relative z-10 w-full rounded-2xl sm:rounded-3xl bg-white border border-soxnsox-border shadow-2xl p-3 sm:p-4 flex flex-col gap-3">
+                                <!-- Top Header Bar (Outside Image — Zero Overlap) -->
+                                <div class="flex items-center justify-between gap-3 px-1">
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            v-if="attachments.length >= 2"
+                                            class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-[#133b63] text-xs font-bold"
+                                        >
+                                            @{{ currentIndex }} / @{{ attachments.length }}
+                                        </span>
+                                        <span
+                                            v-else
+                                            class="text-xs font-bold uppercase tracking-wider text-soxnsox-muted"
+                                        >
+                                            Product Preview
+                                        </span>
+                                    </div>
+
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            v-if="attachments[currentIndex - 1]?.type === 'image'"
+                                            class="inline-flex items-center rounded-full border border-soxnsox-border bg-slate-50/90 p-0.5"
+                                        >
+                                            <button
+                                                type="button"
+                                                class="flex h-7 w-7 items-center justify-center rounded-full text-[#133b63] hover:bg-white transition-colors disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                                                :disabled="zoomLevel <= 1"
+                                                @click.stop="zoomOut()"
+                                                aria-label="Zoom out"
+                                                title="Zoom out"
+                                            >
+                                                <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                class="min-w-[44px] px-2 py-1 text-center text-xs font-bold text-[#133b63] hover:text-[#1d5b8f] transition-colors cursor-pointer"
+                                                @click.stop="toggleZoom()"
+                                                :aria-label="zoomLevel > 1 ? 'Reset zoom to 1x' : 'Zoom in to 2x'"
+                                                :title="zoomLevel > 1 ? 'Click to reset (1x)' : 'Click to zoom (2x)'"
+                                            >
+                                                @{{ zoomLevel }}x
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                class="flex h-7 w-7 items-center justify-center rounded-full text-[#133b63] hover:bg-white transition-colors disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                                                :disabled="zoomLevel >= maxZoom"
+                                                @click.stop="zoomIn()"
+                                                aria-label="Zoom in"
+                                                title="Zoom in"
+                                            >
+                                                <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+                                            </button>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#133b63] text-white hover:bg-[#1d5b8f] transition-colors cursor-pointer"
+                                            aria-label="Close zoomed view"
+                                            @click="toggle"
+                                        >
+                                            <i class="fa-solid fa-xmark text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Main Image Stage (100% Unobstructed) -->
                                 <div
                                     ref="mediaContainer"
-                                    class="relative w-full h-[60vh] sm:h-[68vh] flex items-center justify-center overflow-hidden rounded-2xl bg-[#f8fafc]"
+                                    class="relative w-full aspect-square flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-white border border-soxnsox-border/70"
                                 >
-                                    <!-- Left Navigation Arrow -->
-                                    <button
-                                        type="button"
-                                        class="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/90 border border-[#e5e7eb] text-[#133b63] hover:bg-[#1d5b8f] hover:text-white transition-all shadow-md cursor-pointer"
-                                        v-if="attachments.length >= 2"
-                                        @click="navigate(currentIndex -= 1)"
-                                        aria-label="Previous image"
-                                    >
-                                        <i class="fa-solid fa-chevron-left text-base"></i>
-                                    </button>
-
-                                    <!-- Right Navigation Arrow -->
-                                    <button
-                                        type="button"
-                                        class="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/90 border border-[#e5e7eb] text-[#133b63] hover:bg-[#1d5b8f] hover:text-white transition-all shadow-md cursor-pointer"
-                                        v-if="attachments.length >= 2"
-                                        @click="navigate(currentIndex += 1)"
-                                        aria-label="Next image"
-                                    >
-                                        <i class="fa-solid fa-chevron-right text-base"></i>
-                                    </button>
-
                                     <!-- Slides Container -->
                                     <div
                                         v-for="(attachment, index) in attachments"
@@ -80,7 +125,7 @@
                                         :key="index"
                                     >
                                         <video
-                                            class="max-h-full max-w-full object-contain rounded-xl"
+                                            class="w-full h-full object-contain rounded-xl"
                                             controls
                                             v-if="attachment.type == 'video'"
                                         >
@@ -93,62 +138,71 @@
                                             <img
                                                 :src="attachment.url"
                                                 alt="Enlarged sock view"
-                                                class="max-h-full max-w-full object-contain select-none transition-transform duration-200 ease-out"
+                                                class="w-full h-full object-contain select-none transition-transform duration-200 ease-out"
                                                 :class="{
-                                                    'cursor-zoom-in': ! isZooming,
-                                                    'cursor-grab': ! isDragging && isZooming,
-                                                    'cursor-grabbing': isDragging && isZooming,
+                                                    'cursor-zoom-in': zoomLevel === 1,
+                                                    'cursor-grab': ! isDragging && zoomLevel > 1,
+                                                    'cursor-grabbing': isDragging && zoomLevel > 1,
                                                 }"
-                                                :style="{transform: `translate(${translateX}px, ${translateY}px)`}"
+                                                :style="{transform: `translate(${translateX}px, ${translateY}px) scale(${zoomLevel > 1 ? zoomLevel : 1.01})`}"
                                                 @click.stop="handleClick"
                                                 @mousedown.prevent="handleMouseDown"
                                                 @mousemove.prevent="handleMouseMove"
-                                                @mouseleave.prevent="resetImagePosition"
-                                                @mouseup.prevent="resetImagePosition"
-                                                @mousewheel="handleMouseWheel"
+                                                @mouseleave="stopDrag"
+                                                @mouseup="stopDrag"
+                                                @wheel.prevent="handleMouseWheel"
                                             />
                                         </template>
                                     </div>
                                 </div>
 
-                                <!-- Thumbnails Strip (if multiple images) -->
+                                <!-- Bottom Controls & Thumbnails Bar (Outside Image — Zero Overlap) -->
                                 <div
-                                    class="flex items-center justify-center gap-2.5 overflow-x-auto w-full pt-1"
+                                    class="flex items-center justify-center gap-3 w-full pt-0.5"
                                     v-if="attachments.length > 1"
                                 >
-                                    <template v-for="(attachment, index) in attachments" :key="index">
-                                        <button
-                                            type="button"
-                                            class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 transition-all cursor-pointer"
-                                            :class="currentIndex === index + 1 ? 'border-[#1d5b8f] ring-2 ring-[#1d5b8f]/20' : 'border-[#e5e7eb] opacity-60 hover:opacity-100'"
-                                            @click="navigate(currentIndex = index + 1)"
-                                        >
-                                            <img
-                                                :src="attachment.url"
-                                                alt="Sock thumbnail"
-                                                class="h-full w-full object-cover"
-                                                v-if="attachment.type === 'image'"
-                                            />
-                                            <video
-                                                :src="attachment.url"
-                                                class="h-full w-full object-cover"
-                                                v-if="attachment.type === 'video'"
-                                            />
-                                        </button>
-                                    </template>
+                                    <button
+                                        type="button"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-soxnsox-border text-[#133b63] hover:bg-[#133b63] hover:text-white hover:border-[#133b63] transition-colors cursor-pointer shadow-sm"
+                                        @click.stop="navigate(currentIndex -= 1)"
+                                        aria-label="Previous image"
+                                    >
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+
+                                    <div class="flex items-center justify-center gap-2.5 overflow-x-auto">
+                                        <template v-for="(attachment, index) in attachments" :key="index">
+                                            <button
+                                                type="button"
+                                                class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 bg-white transition-all cursor-pointer"
+                                                :class="currentIndex === index + 1 ? 'border-soxnsox-teal ring-2 ring-soxnsox-teal/20 shadow-sm' : 'border-soxnsox-border opacity-70 hover:opacity-100'"
+                                                @click="navigate(currentIndex = index + 1)"
+                                            >
+                                                <img
+                                                    :src="attachment.url"
+                                                    alt="Sock thumbnail"
+                                                    class="h-full w-full object-contain scale-[1.02]"
+                                                    v-if="attachment.type === 'image'"
+                                                />
+                                                <video
+                                                    :src="attachment.url"
+                                                    class="h-full w-full object-cover"
+                                                    v-if="attachment.type === 'video'"
+                                                />
+                                            </button>
+                                        </template>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-soxnsox-border text-[#133b63] hover:bg-[#133b63] hover:text-white hover:border-[#133b63] transition-colors cursor-pointer shadow-sm"
+                                        @click.stop="navigate(currentIndex += 1)"
+                                        aria-label="Next image"
+                                    >
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
                                 </div>
                             </div>
-
-                            <!-- Close Button (Top-Right of modal card, exactly matching Quick View modal style) -->
-                            <button
-                                type="button"
-                                class="absolute flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 focus:outline-none cursor-pointer"
-                                style="top: -14px; right: -14px; background-color: #133b63; color: #ffffff; border: 2.5px solid #ffffff; z-index: 9999; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);"
-                                aria-label="Close zoomed view"
-                                @click="toggle"
-                            >
-                                <i class="fa-solid fa-xmark text-white text-base"></i>
-                            </button>
                         </div>
                     </div>
                 </transition>
@@ -202,7 +256,11 @@
 
                     isDragging: false,
 
-                    isZooming: false,
+                    zoomLevel: 1,
+
+                    zoomSteps: [1, 1.5, 2, 3, 4],
+
+                    maxZoom: 4,
 
                     currentIndex: 1,
 
@@ -214,9 +272,7 @@
 
                     translateY: 0,
 
-                    isMouseMoveTriggered: false,
-
-                    isMouseDownTriggered: false,
+                    hasDragged: false,
                 };
             },
 
@@ -234,9 +290,65 @@
 
             methods: {
                 handleKeydown(e) {
-                    if (e.key === 'Escape' && this.isOpen) {
-                        this.close();
+                    if (! this.isOpen) {
+                        return;
                     }
+
+                    if (e.key === 'Escape') {
+                        this.close();
+                    } else if (e.key === 'ArrowLeft' && this.attachments.length >= 2) {
+                        this.navigate(this.currentIndex -= 1);
+                    } else if (e.key === 'ArrowRight' && this.attachments.length >= 2) {
+                        this.navigate(this.currentIndex += 1);
+                    } else if (e.key === '+' || e.key === '=') {
+                        this.zoomIn();
+                    } else if (e.key === '-') {
+                        this.zoomOut();
+                    } else if (e.key === '0') {
+                        this.resetZoom();
+                    }
+                },
+
+                toggleZoom() {
+                    if (this.zoomLevel > 1) {
+                        this.resetZoom();
+                    } else {
+                        this.zoomLevel = 2;
+                    }
+                },
+
+                zoomIn() {
+                    const nextStep = this.zoomSteps.find((step) => step > this.zoomLevel);
+
+                    if (nextStep) {
+                        this.zoomLevel = nextStep;
+                    }
+                },
+
+                zoomOut() {
+                    const prevSteps = this.zoomSteps.filter((step) => step < this.zoomLevel);
+
+                    this.zoomLevel = prevSteps.length ? prevSteps[prevSteps.length - 1] : 1;
+
+                    if (this.zoomLevel <= 1) {
+                        this.resetDrag();
+                    } else {
+                        this.clampDrag();
+                    }
+                },
+
+                resetZoom() {
+                    this.zoomLevel = 1;
+                    this.resetDrag();
+                },
+
+                clampDrag() {
+                    const container = this.$refs.mediaContainer;
+                    const maxOffsetX = container ? Math.max(0, (container.clientWidth * (this.zoomLevel - 1)) / 2) : 0;
+                    const maxOffsetY = container ? Math.max(0, (container.clientHeight * (this.zoomLevel - 1)) / 2) : 0;
+
+                    this.translateX = Math.max(-maxOffsetX, Math.min(this.translateX, maxOffsetX));
+                    this.translateY = Math.max(-maxOffsetY, Math.min(this.translateY, maxOffsetY));
                 },
 
                 toggle() {
@@ -274,26 +386,33 @@
                         }
                     }
 
-                    this.isZooming = false;
-
-                    this.resetDrag();
+                    this.resetZoom();
                 },
 
                 handleClick(event) {
-                    if (
-                        this.isMouseMoveTriggered
-                        && ! this.isMouseDownTriggered
-                    ) {
+                    if (this.hasDragged) {
+                        this.hasDragged = false;
+
                         return;
                     }
 
-                    this.resetDrag();
-
-                    this.isZooming = ! this.isZooming;
+                    if (this.zoomLevel < 2) {
+                        this.zoomLevel = 2;
+                    } else if (this.zoomLevel < 3) {
+                        this.zoomLevel = 3;
+                    } else if (this.zoomLevel < 4) {
+                        this.zoomLevel = 4;
+                    } else {
+                        this.resetZoom();
+                    }
                 },
 
                 handleMouseDown(event) {
-                    this.isMouseDownTriggered = true;
+                    this.hasDragged = false;
+
+                    if (this.zoomLevel <= 1) {
+                        return;
+                    }
 
                     this.isDragging = true;
 
@@ -303,64 +422,44 @@
                 },
 
                 handleMouseMove(event) {
-                    this.isMouseMoveTriggered = true;
-                    
-                    this.isMouseDownTriggered = false;
-
-                    if (! this.isDragging) {
+                    if (! this.isDragging || this.zoomLevel <= 1) {
                         return;
                     }
 
                     const deltaX = event.clientX - this.startDragX;
-                    
+
                     const deltaY = event.clientY - this.startDragY;
-                    
-                    const newTranslateY = this.translateY + deltaY;
 
-                    const remainingHeight = this.$refs.mediaContainer.clientHeight - this.$refs.mediaContainer.clientHeight;
-
-                    const maxTranslateY = Math.min(0, window.innerHeight - (event.srcElement.height + remainingHeight));
-
-                    const clampedTranslateY = Math.max(maxTranslateY, Math.min(newTranslateY, 0));
-
-                    this.translateY = clampedTranslateY;
-                    
-                    this.startDragY = event.clientY;
-                    
-                    this.startDragX = event.clientX;
+                    if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) {
+                        this.hasDragged = true;
+                    }
 
                     this.translateX += deltaX;
+                    this.translateY += deltaY;
+                    this.clampDrag();
+
+                    this.startDragX = event.clientX;
+                    this.startDragY = event.clientY;
                 },
 
                 handleMouseWheel(event) {
-                    const deltaY = event.clientY - this.startDragY;
-
-                    let newTranslateY = this.translateY - event.deltaY / Math.abs(event.deltaY) * 100;
-                    
-                    const remainingHeight = this.$refs.mediaContainer.clientHeight - this.$refs.mediaContainer.clientHeight;
-
-                    const maxTranslateY = Math.min(0, window.innerHeight - (event.srcElement.height + remainingHeight));
-
-                    this.translateY = Math.max(maxTranslateY, Math.min(newTranslateY, 0));
+                    if (event.deltaY < 0) {
+                        this.zoomIn();
+                    } else if (event.deltaY > 0) {
+                        this.zoomOut();
+                    }
                 },
 
-                resetImagePosition() {
+                stopDrag() {
                     this.isDragging = false;
-
-                    this.translateX  = 0;
-
-                    this.startDragX = 0;
                 },
 
                 resetDrag() {
                     this.isDragging = false;
-
+                    this.hasDragged = false;
                     this.startDragX = 0;
-
                     this.startDragY = 0;
-
                     this.translateX = 0;
-
                     this.translateY = 0;
                 },
             },

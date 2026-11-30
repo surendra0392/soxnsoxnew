@@ -117,7 +117,7 @@
                                     <a :href="wishlist.product.url || ('{{ route('shop.products.view', ['category' => 'socks', 'slug' => ':slug']) }}'.replace(':slug', wishlist.product.url_key))">
                                         <!-- Wishlist Item Image -->
                                         <img
-                                            class="h-28 max-h-28 w-28 max-w-28 rounded-xl max-md:h-20 max-md:max-h-20 max-md:w-20 max-md:max-w-20"
+                                            class="h-28 max-h-28 w-28 max-w-28 rounded-xl bg-white object-contain border border-zinc-200 max-md:h-20 max-md:max-h-20 max-md:w-20 max-md:max-w-20"
                                             :src="wishlist.product.base_image.small_image_url"
                                             alt="Product Image"
                                         />
