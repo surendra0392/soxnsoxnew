@@ -83,7 +83,7 @@ class SoxnsoxConfigSeeder extends Seeder
         }
 
         // 3. Circular Sock Emblem Favicon & Opaque Apple Touch Icon
-        $appleTouchSrc = $brandDir.'/apple-touch-icon.png';
+        $appleTouchSrc = $brandRepoDir.'/apple-touch-icon.png';
         if (file_exists($iconSrc)) {
             copy($iconSrc, $publicAdminDir.'/favicon.png');
             copy($iconSrc, $publicChannelDir.'/favicon.png');
