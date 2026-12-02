@@ -816,6 +816,11 @@ class SoxnsoxCatalogSeeder extends Seeder
                     'navy-blue_pack-of-4' => 'Lightweight-Everyday-Socks-for-women-pack-of-4-Navy-Blue.png',
                     'sand-beige_pack-of-4' => 'Lightweight-Everyday-Socks-for-women-pack-of-4-Sand-Beige.png',
                     'white_pack-of-4' => 'Lightweight-Everyday-Socks-for-women-pack-of-4-white.png',
+                    'all-colors_pack-of-6' => 'Lightweight-Everyday-Socks-for-women-pack-of-6-all-colors.png',
+                    'black_pack-of-6' => 'Lightweight-Everyday-Socks-for-women-pack-of-6-Black.png',
+                    'navy-blue_pack-of-6' => 'Lightweight-Everyday-Socks-for-women-pack-of-6-Navy-Blue.png',
+                    'sand-beige_pack-of-6' => 'Lightweight-Everyday-Socks-for-women-pack-of-6-Sand-Beige.png',
+                    'white_pack-of-6' => 'Lightweight-Everyday-Socks-for-women-pack-of-6-white.png',
                 ],
             ],
             11 => [
