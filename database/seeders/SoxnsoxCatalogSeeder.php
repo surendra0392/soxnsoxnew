@@ -571,6 +571,11 @@ class SoxnsoxCatalogSeeder extends Seeder
                     'navy-blue_pack-of-4' => 'Breathable-Daily-Socks-for-Kids-pack-of-4-Navy-Blue.png',
                     'sand-beige_pack-of-4' => 'Breathable-Daily-Socks-for-Kids-pack-of-4-Sand-Beige.png',
                     'white_pack-of-4' => 'Breathable-Daily-Socks-for-Kids-pack-of-4-White.png',
+                    'all-colors_pack-of-6' => 'Breathable-Daily-Socks-for-Kids-pack-of-6-All-colors.png',
+                    'black_pack-of-6' => 'Breathable-Daily-Socks-for-Kids-pack-of-6-Black.png',
+                    'navy-blue_pack-of-6' => 'Breathable-Daily-Socks-for-Kids-pack-of-6-Navy-Blue.png',
+                    'sand-beige_pack-of-6' => 'Breathable-Daily-Socks-for-Kids-pack-of-6-Sand-Beige.png',
+                    'white_pack-of-6' => 'Breathable-Daily-Socks-for-Kids-pack-of-6-White.png',
                 ],
             ],
             6 => [
