@@ -1,57 +1,35 @@
 <!-- For large screens (desktop) -->
-<div class="sticky top-28 flex flex-col h-max gap-4 max-lg:hidden w-full">
-    <!-- Main Product Stage Display -->
-    <div class="w-full">
-        <!-- Shimmer Placeholder -->
-        <div
-            class="aspect-square w-full rounded-2xl bg-zinc-100 shimmer border border-soxnsox-border/70"
-            v-show="isMediaLoading"
-        ></div>
+<div class="sticky top-28 flex flex-col h-max gap-3 max-lg:hidden w-full">
+    <!-- Top Media Toolbar (Outside Image — Zero Overlap) -->
+    <div class="flex items-center justify-between gap-3 px-0.5">
+        <div class="flex items-center gap-2">
+            <span class="soxnsox-badge-bamboo text-[10px] shadow-sm">
+                100% Pure Bamboo
+            </span>
+            <span
+                v-if="lengthOfMedia > 1"
+                class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-soxnsox-border/80 text-soxnsox-charcoal text-[11px] font-bold shadow-xs"
+            >
+                @{{ activeIndex + 1 }} / @{{ lengthOfMedia }}
+            </span>
+        </div>
 
-        <!-- Actual Main Media Frame -->
-        <div
-            class="relative aspect-square w-full rounded-2xl bg-white border border-soxnsox-border/80 overflow-hidden shadow-soxnsox-subtle flex items-center justify-center group"
-            v-show="! isMediaLoading"
+        <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-soxnsox-border/90 text-soxnsox-charcoal text-xs font-bold shadow-xs hover:bg-[#133b63] hover:text-white hover:border-[#133b63] transition-colors cursor-pointer"
+            aria-label="Zoom image"
+            @click="openZoom"
         >
-            <!-- Bamboo Badge Overlay -->
-            <div class="absolute top-4 left-4 z-10 pointer-events-none">
-                <span class="soxnsox-badge-bamboo text-[10px] shadow-sm">
-                    100% Pure Bamboo
-                </span>
-            </div>
+            <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
+            <span>Zoom</span>
+        </button>
+    </div>
 
-            <!-- Prev Image Floating Button on Main Stage -->
-            <button
-                type="button"
-                class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-soxnsox-charcoal shadow-md border border-soxnsox-border/50 hover:bg-white hover:text-soxnsox-teal hover:border-soxnsox-teal hover:scale-110 active:scale-95 transition-all duration-200 opacity-0 group-hover:opacity-100 cursor-pointer focus:opacity-100"
-                aria-label="@lang('shop::app.components.products.carousel.previous')"
-                @click.stop="prevMedia"
-                v-show="lengthOfMedia > 1"
-            >
-                <i class="fa-solid fa-chevron-left text-sm"></i>
-            </button>
-
-            <!-- Next Image Floating Button on Main Stage -->
-            <button
-                type="button"
-                class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-soxnsox-charcoal shadow-md border border-soxnsox-border/50 hover:bg-white hover:text-soxnsox-teal hover:border-soxnsox-teal hover:scale-110 active:scale-95 transition-all duration-200 opacity-0 group-hover:opacity-100 cursor-pointer focus:opacity-100"
-                aria-label="@lang('shop::app.components.products.carousel.next')"
-                @click.stop="nextMedia"
-                v-show="lengthOfMedia > 1"
-            >
-                <i class="fa-solid fa-chevron-right text-sm"></i>
-            </button>
-
-            <!-- Zoom Hint Overlay Button -->
-            <button
-                type="button"
-                class="absolute bottom-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-soxnsox-charcoal shadow-sm hover:bg-white hover:text-soxnsox-teal transition-all duration-200 opacity-80 group-hover:opacity-100 cursor-pointer"
-                aria-label="Zoom image"
-                @click="isImageZooming = !isImageZooming"
-            >
-                <i class="fa-solid fa-magnifying-glass text-xs"></i>
-            </button>
-
+    <!-- Main Product Stage Display (100% Unobstructed Image) -->
+    <div class="w-full">
+        <div
+            class="relative aspect-square w-full rounded-2xl bg-white border border-soxnsox-border/80 overflow-hidden shadow-soxnsox-subtle flex items-center justify-center"
+        >
             <!-- Main Image -->
             <img
                 class="w-full h-full object-contain scale-[1.01] cursor-zoom-in"
@@ -61,8 +39,10 @@
                 width="800"
                 height="800"
                 tabindex="0"
-                @click="isImageZooming = !isImageZooming"
+                @click="openZoom"
+                @keydown.enter.prevent="openZoom"
                 @load="onMediaLoad()"
+                v-on:error="onMediaLoad()"
                 fetchpriority="high"
             />
 
@@ -76,7 +56,7 @@
                     controls
                     class="w-full h-full object-contain rounded-xl"
                     alt="{{ $product->name }}"
-                    @click="isImageZooming = !isImageZooming"
+                    @click="openZoom"
                     @loadeddata="onMediaLoad()"
                     :key="baseFile.path"
                 >
@@ -89,18 +69,17 @@
         </div>
     </div>
 
-    <!-- Product Image and Videos Thumbnails Slider (Only if multiple media items exist) -->
-    <div 
-        class="relative flex items-center justify-center w-full gap-2.5 pt-1"
+    <!-- Product Image and Videos Thumbnails Slider (Outside Image — Zero Overlap) -->
+    <div
+        class="relative flex items-center justify-center w-full gap-2.5 pt-0.5"
         v-if="lengthOfMedia > 1"
     >
         <!-- Arrow Left -->
         <button
             type="button"
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-soxnsox-border/90 text-soxnsox-charcoal shadow-sm hover:text-soxnsox-teal hover:border-soxnsox-teal hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none cursor-pointer"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-soxnsox-border/90 text-soxnsox-charcoal shadow-sm hover:text-white hover:border-[#133b63] hover:bg-[#133b63] transition-colors focus:outline-none cursor-pointer"
             aria-label="@lang('shop::app.components.products.carousel.previous')"
             @click="prevMedia"
-            v-show="lengthOfMedia > 1"
         >
             <i class="fa-solid fa-chevron-left text-xs"></i>
         </button>
@@ -112,42 +91,48 @@
             style="scrollbar-width: none;"
         >
             <div class="flex items-center gap-3 mx-auto min-w-max">
-                <template v-for="(media, index) in [...media.images, ...media.videos]">
-                    <div
-                        v-if="media.type == 'videos'"
-                        :class="`gallery-thumb-item relative aspect-square w-[80px] h-[80px] shrink-0 cursor-pointer rounded-xl overflow-hidden border transition-all duration-200 ${isActiveMedia(index) ? 'border-2 border-soxnsox-teal ring-2 ring-soxnsox-teal/20 shadow-sm scale-105' : 'border-soxnsox-border/80 hover:border-soxnsox-teal/50 opacity-80 hover:opacity-100'}`"
-                        @click="change(media, index)"
-                        tabindex="0"
+                <template v-for="(item, index) in [...media.images, ...media.videos]" :key="'desk-thumb-' + index">
+                    <button
+                        type="button"
+                        v-if="item.type == 'videos'"
+                        :key="'desk-thumb-vid-' + index"
+                        class="gallery-thumb-item relative aspect-square w-[80px] h-[80px] shrink-0 cursor-pointer rounded-xl overflow-hidden border-2 transition-colors duration-200"
+                        :class="index === activeIndex ? 'border-[#2ca7a3] ring-2 ring-[#2ca7a3]/20 shadow-sm opacity-100' : 'border-slate-200 hover:border-[#2ca7a3]/60 opacity-75 hover:opacity-100'"
+                        :aria-label="'View video ' + (index + 1)"
+                        @click="change(item, index)"
                     >
                         <video
                             class="w-full h-full object-cover"
                             alt="{{ $product->name }}"
                         >
                             <source
-                                :src="media.video_url"
+                                :src="item.video_url"
                                 type="video/mp4"
                             />
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 pointer-events-none">
+                        <span class="absolute inset-0 flex items-center justify-center bg-black/20 pointer-events-none">
                             <i class="fa-solid fa-play text-white text-xs"></i>
-                        </div>
-                    </div>
+                        </span>
+                    </button>
 
-                    <div
+                    <button
+                        type="button"
                         v-else
-                        :class="`gallery-thumb-item relative aspect-square w-[80px] h-[80px] shrink-0 cursor-pointer rounded-xl overflow-hidden border bg-white transition-all duration-200 ${isActiveMedia(index) ? 'border-2 border-soxnsox-teal ring-2 ring-soxnsox-teal/20 shadow-sm scale-105' : 'border-soxnsox-border/80 hover:border-soxnsox-teal/50 opacity-80 hover:opacity-100'}`"
-                        tabindex="0"
-                        @click="change(media, index)"
+                        :key="'desk-thumb-img-' + index"
+                        class="gallery-thumb-item relative aspect-square w-[80px] h-[80px] shrink-0 cursor-pointer rounded-xl overflow-hidden border-2 bg-white transition-colors duration-200"
+                        :class="index === activeIndex ? 'border-[#2ca7a3] ring-2 ring-[#2ca7a3]/20 shadow-sm opacity-100' : 'border-slate-200 hover:border-[#2ca7a3]/60 opacity-75 hover:opacity-100'"
+                        :aria-label="'View image ' + (index + 1)"
+                        @click="change(item, index)"
                     >
                         <img
                             class="w-full h-full object-contain scale-[1.02]"
-                            :src="media.small_image_url"
+                            :src="item.small_image_url"
                             alt="{{ $product->name }}"
                             width="80"
                             height="80"
                             loading="lazy"
                         />
-                    </div>
+                    </button>
                 </template>
             </div>
         </div>
@@ -155,10 +140,9 @@
         <!-- Arrow Right -->
         <button
             type="button"
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-soxnsox-border/90 text-soxnsox-charcoal shadow-sm hover:text-soxnsox-teal hover:border-soxnsox-teal hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none cursor-pointer"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-soxnsox-border/90 text-soxnsox-charcoal shadow-sm hover:text-white hover:border-[#133b63] hover:bg-[#133b63] transition-colors focus:outline-none cursor-pointer"
             aria-label="@lang('shop::app.components.products.carousel.next')"
             @click="nextMedia"
-            v-show="lengthOfMedia > 1"
         >
             <i class="fa-solid fa-chevron-right text-xs"></i>
         </button>
