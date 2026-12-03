@@ -856,12 +856,17 @@ class SoxnsoxCatalogSeeder extends Seeder
                     'Pack Of 6' => 399,
                 ],
                 'images' => [
-                    0 => '1777096939245-019dc33a-f8d7-713b-a7f1-40cfdfb1335a.png',
+                    0 => 'Performance-Running-Bamboo-Socks-Main-Image.png',
                     1 => '1777097170162-019dc33e-849a-7742-8bfa-c292d87b8e2a.png',
                     2 => '1777097082979-019dc33d-1a91-707c-bda6-a80d5b28b6dd.png',
                     3 => '1777097016300-019dc33c-0dfa-7123-b8a5-ca6793e3bd0c.png',
                 ],
                 'variant_images' => [
+                    'all-colors_pack-of-6' => 'Performance-Running-Bamboo-Socks-pack-of-6-All-Colors.png',
+                    'black_pack-of-6' => 'Performance-Running-Bamboo-Socks-pack-of-6-Black.png',
+                    'navy-blue_pack-of-6' => 'Performance-Running-Bamboo-Socks-pack-of-6-Navy-Blue.png',
+                    'sand-beige_pack-of-6' => 'Performance-Running-Bamboo-Socks-pack-of-6-Sand-Beige.png',
+                    'white_pack-of-6' => 'Performance-Running-Bamboo-Socks-pack-of-6-White.png',
                 ],
             ],
             12 => [
