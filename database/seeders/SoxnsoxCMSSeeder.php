@@ -135,7 +135,7 @@ class SoxnsoxCMSSeeder extends Seeder
 <p>Orders can be cancelled free of charge at any time prior to shipment dispatch by contacting our support team with your Order ID. Once a consignment is handed to our courier partner and an Air Waybill (AWB) number is generated, it cannot be intercepted in transit; however, our 7-Day Easy Exchange Policy applies upon delivery.</p>
 
 <h2>5. Shipping, Delivery & Title Transfer</h2>
-<p>We provide Free Express Delivery across India on orders valued at ₹499 or above. Orders below ₹499 incur a flat ₹50 shipping charge. Title and risk of loss transfer to the customer upon delivery confirmation by the courier carrier. Please refuse packages that show external signs of tampering or damage.</p>
+<p>We provide Free Express Delivery across India on orders with a post-discount subtotal of ₹499 or above. Orders below ₹499 incur a flat shipping charge of ₹60.00 (Andhra Pradesh &amp; Telangana) or ₹100.00 (Rest of India). Title and risk of loss transfer to the customer upon delivery confirmation by the courier carrier. Please refuse packages that show external signs of tampering or damage.</p>
 
 <h2>6. 7-Day Easy Exchange & Intimate Footwear Hygiene Standards</h2>
 <p>You may request a replacement or exchange within 7 days of delivery for manufacturing defects, seam damage, or incorrect size received. For health and sanitary hygiene reasons standard to intimate footwear apparel, socks that have been worn, washed, or tried on without original packaging tags cannot be accepted.</p>
@@ -225,8 +225,8 @@ Classic Knitters Pvt. Ltd., Shed No 1 & 2, Survey No 342, ALEAP Industrial Estat
 
 <h2>2. Free Shipping & Delivery Rates</h2>
 <ul>
-    <li><strong>Orders ₹499 and Above:</strong> 100% Free Express Delivery across all 19,000+ serviceable PIN codes in India.</li>
-    <li><strong>Orders Below ₹499:</strong> Flat ₹50 delivery charge applied at checkout. No hidden packaging or surcharge fees.</li>
+    <li><strong>Orders ₹499 and Above (Post-Discount Subtotal):</strong> 100% Free Express Delivery across all 19,000+ serviceable PIN codes in India.</li>
+    <li><strong>Orders Below ₹499 (Post-Discount Subtotal):</strong> ₹60.00 flat rate for Andhra Pradesh &amp; Telangana, and ₹100.00 flat rate for Rest of India, applied at checkout. No hidden packaging or surcharge fees.</li>
 </ul>
 
 <h2>3. Estimated Pan-India Transit Timelines</h2>
