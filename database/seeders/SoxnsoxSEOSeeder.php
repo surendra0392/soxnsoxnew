@@ -120,6 +120,24 @@ class SoxnsoxSEOSeeder extends Seeder
             ]);
         }
 
+        // 3b. Rename legacy Diabetic Friendly Bamboo Socks url_key (idempotent for existing DBs)
+        $diabeticProductId = DB::table('products')
+            ->where('sku', 'soxnsox-anti-slip-grip-socks')
+            ->value('id');
+
+        if ($diabeticProductId) {
+            $urlKeyAttrId = DB::table('attributes')->where('code', 'url_key')->value('id') ?? 3;
+
+            DB::table('product_attribute_values')
+                ->where('product_id', $diabeticProductId)
+                ->where('attribute_id', $urlKeyAttrId)
+                ->update(['text_value' => 'diabetic-friendly-bamboo-socks']);
+
+            DB::table('product_flat')
+                ->where('product_id', $diabeticProductId)
+                ->update(['url_key' => 'diabetic-friendly-bamboo-socks']);
+        }
+
         // 4. Products High-Rank SEO Metadata (All 12 Products in product_flat)
         $productsSeo = [
             'all-day-comfort-socks' => [
