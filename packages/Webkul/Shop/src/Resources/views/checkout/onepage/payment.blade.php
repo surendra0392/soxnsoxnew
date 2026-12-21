@@ -38,17 +38,18 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1" v-if="methodList.length">
                         <div 
                             class="relative cursor-pointer select-none"
-                            v-for="(payment, index) in methods"
+                            v-for="(payment, index) in methodList"
+                            :key="payment.method || index"
                         >
                             {!! view_render_event('bagisto.shop.checkout.payment-method.before') !!}
 
                             <input 
                                 type="radio" 
                                 name="payment[method]" 
-                                :value="payment.payment"
+                                :value="payment.method"
                                 :id="payment.method"
                                 :checked="selectedMethod === payment.method"
                                 class="peer hidden"
@@ -83,6 +84,13 @@
                             {!! view_render_event('bagisto.shop.checkout.payment-method.after') !!}
                         </div>
                     </div>
+
+                    <div
+                        class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs sm:text-sm text-amber-800"
+                        v-else
+                    >
+                        No payment methods are currently available. Please contact support or try again shortly.
+                    </div>
                 </div>
 
                 {!! view_render_event('bagisto.shop.checkout.onepage.payment_method.accordion.after') !!}
@@ -96,7 +104,7 @@
 
             props: {
                 methods: {
-                    type: Object,
+                    type: [Array, Object],
                     required: true,
                     default: () => null,
                 },
@@ -108,6 +116,14 @@
                 return {
                     selectedMethod: null,
                 };
+            },
+
+            computed: {
+                methodList() {
+                    if (! this.methods) return [];
+
+                    return Object.values(this.methods).filter(Boolean);
+                },
             },
 
             mounted() {
@@ -125,12 +141,8 @@
 
             methods: {
                 autoSelectPayment() {
-                    if (! this.methods) return;
-
-                    const methodList = Object.values(this.methods).filter(Boolean);
-
-                    if (methodList.length === 1 && this.selectedMethod !== methodList[0].method) {
-                        this.store(methodList[0]);
+                    if (this.methodList.length === 1 && this.selectedMethod !== this.methodList[0].method) {
+                        this.store(this.methodList[0]);
                     }
                 },
 

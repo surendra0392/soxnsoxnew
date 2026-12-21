@@ -479,13 +479,13 @@ class SoxnsoxConfigSeeder extends Seeder
                 'code' => 'sales.payment_methods.razorpay.title',
                 'value' => 'Razorpay (UPI, Cards, NetBanking, Wallets)',
                 'channel_code' => 'default',
-                'locale_code' => null,
+                'locale_code' => 'en',
             ],
             [
                 'code' => 'sales.payment_methods.razorpay.description',
                 'value' => 'Pay securely using UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, or NetBanking.',
                 'channel_code' => 'default',
-                'locale_code' => null,
+                'locale_code' => 'en',
             ],
             [
                 'code' => 'sales.payment_methods.razorpay.merchant_name',
@@ -535,6 +535,18 @@ class SoxnsoxConfigSeeder extends Seeder
         }
 
         foreach ($configs as $config) {
+            if (
+                in_array($config['code'], [
+                    'sales.payment_methods.razorpay.client_id',
+                    'sales.payment_methods.razorpay.client_secret',
+                    'sales.payment_methods.razorpay.test_client_id',
+                    'sales.payment_methods.razorpay.test_client_secret',
+                ], true)
+                && trim((string) $config['value']) === ''
+            ) {
+                continue;
+            }
+
             DB::table('core_config')->updateOrInsert(
                 [
                     'code' => $config['code'],

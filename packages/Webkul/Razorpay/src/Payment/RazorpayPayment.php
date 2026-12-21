@@ -97,14 +97,22 @@ class RazorpayPayment extends Payment
      */
     public function getApiKey()
     {
-        if ($this->isSandbox()) {
-            return $this->getConfigData('test_client_id')
-                ?? config('services.razorpay.key_id');
+        $configKey = $this->isSandbox() ? 'test_client_id' : 'client_id';
+        $dbValue = trim((string) $this->getConfigData($configKey));
+
+        if ($dbValue !== '') {
+            return $dbValue;
         }
 
-        return $this->getConfigData('client_id')
-            ?? config('services.razorpay.key')
-            ?? config('services.razorpay.key_id');
+        if ($this->isSandbox()) {
+            $fallback = trim((string) config('services.razorpay.key_id'));
+
+            return $fallback !== '' ? $fallback : null;
+        }
+
+        $fallback = trim((string) (config('services.razorpay.key') ?: config('services.razorpay.key_id')));
+
+        return $fallback !== '' ? $fallback : null;
     }
 
     /**
@@ -114,14 +122,22 @@ class RazorpayPayment extends Payment
      */
     public function getApiSecret()
     {
-        if ($this->isSandbox()) {
-            return $this->getConfigData('test_client_secret')
-                ?? config('services.razorpay.key_secret');
+        $configKey = $this->isSandbox() ? 'test_client_secret' : 'client_secret';
+        $dbValue = trim((string) $this->getConfigData($configKey));
+
+        if ($dbValue !== '') {
+            return $dbValue;
         }
 
-        return $this->getConfigData('client_secret')
-            ?? config('services.razorpay.secret')
-            ?? config('services.razorpay.key_secret');
+        if ($this->isSandbox()) {
+            $fallback = trim((string) config('services.razorpay.key_secret'));
+
+            return $fallback !== '' ? $fallback : null;
+        }
+
+        $fallback = trim((string) (config('services.razorpay.secret') ?: config('services.razorpay.key_secret')));
+
+        return $fallback !== '' ? $fallback : null;
     }
 
     /**
