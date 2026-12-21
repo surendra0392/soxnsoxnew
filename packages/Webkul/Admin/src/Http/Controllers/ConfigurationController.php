@@ -26,6 +26,8 @@ class ConfigurationController extends Controller
             request()->route('slug')
             && request()->route('slug2')
         ) {
+            abort_unless(system_config()->getActiveConfigurationItem(), 404);
+
             return view('admin::configuration.edit');
         }
 
@@ -39,7 +41,7 @@ class ConfigurationController extends Controller
     {
         $results = $this->coreConfigRepository->search(
             system_config()->getItems(),
-            request()->query('query')
+            (string) request()->query('query', '')
         );
 
         return new JsonResponse([
@@ -58,7 +60,7 @@ class ConfigurationController extends Controller
             $atLeastOneCarrierEnabled = false;
 
             foreach ($data['sales']['carriers'] as $carrier) {
-                if ($carrier['active']) {
+                if (! empty($carrier['active'])) {
                     $atLeastOneCarrierEnabled = true;
 
                     break;
@@ -74,7 +76,7 @@ class ConfigurationController extends Controller
             $atLeastOnePaymentMethodEnabled = false;
 
             foreach ($data['sales']['payment_methods'] as $paymentMethod) {
-                if ($paymentMethod['active']) {
+                if (! empty($paymentMethod['active'])) {
                     $atLeastOnePaymentMethodEnabled = true;
 
                     break;

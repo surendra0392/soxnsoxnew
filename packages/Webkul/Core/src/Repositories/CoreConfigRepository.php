@@ -26,18 +26,21 @@ class CoreConfigRepository extends Repository
     {
         Event::dispatch('core.configuration.save.before');
 
-        if (
-            $data['locale']
-            || $data['channel']
-        ) {
-            $locale = $data['locale'];
-            $channel = $data['channel'];
+        $locale = ! empty($data['locale'])
+            ? $data['locale']
+            : core()->getRequestedLocaleCode();
 
-            unset($data['locale']);
-            unset($data['channel']);
-        }
+        $channel = ! empty($data['channel'])
+            ? $data['channel']
+            : core()->getRequestedChannelCode();
+
+        unset($data['locale'], $data['channel']);
 
         foreach ($data as $method => $fieldData) {
+            if (! is_array($fieldData)) {
+                continue;
+            }
+
             $recursiveData = $this->recursiveArray($fieldData, $method);
 
             foreach ($recursiveData as $fieldName => $value) {

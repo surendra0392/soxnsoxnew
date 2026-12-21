@@ -60,6 +60,19 @@
             </div>
         </div>
 
+        <!-- Channel & Locale Hidden Inputs (Always submitted, even with single channel/locale) -->
+        <input
+            type="hidden"
+            name="channel"
+            value="{{ $currentChannel->code }}"
+        />
+
+        <input
+            type="hidden"
+            name="locale"
+            value="{{ $currentLocale->code }}"
+        />
+
         <!-- Channel & Locale Switchers -->
         @if ($channels->count() > 1 || $currentChannel->locales->count() > 1)
             <div class="mb-6 flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5">
@@ -73,12 +86,6 @@
                             <span class="icon-store text-lg text-slate-500"></span>
 
                             <span v-pre>{{ $currentChannel->name }}</span>
-
-                            <input
-                                type="hidden"
-                                name="channel"
-                                value="{{ $currentChannel->code }}"
-                            />
 
                             <span class="icon-sort-down text-base text-slate-400"></span>
                         </button>
@@ -107,12 +114,6 @@
                             <span class="icon-language text-lg text-slate-500"></span>
 
                             <span v-pre>{{ $currentLocale->name }}</span>
-                            
-                            <input
-                                type="hidden"
-                                name="locale"
-                                value="{{ $currentLocale->code }}"
-                            />
 
                             <span class="icon-sort-down text-base text-slate-400"></span>
                         </button>
