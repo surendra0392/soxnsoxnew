@@ -60,6 +60,12 @@
                 let self = this;
 
                 if (! this.lazy) {
+                    let img = document.getElementById('image-' + this.$.uid);
+
+                    if (img && this.src) {
+                        img.src = this.src;
+                    }
+
                     return;
                 }
 

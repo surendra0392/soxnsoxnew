@@ -410,12 +410,13 @@
                             
                             <!-- Full Name -->
                             <x-shop::form.control-group class="mb-4">
-                                <x-shop::form.control-group.label class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
+                                <x-shop::form.control-group.label for="contact_name" class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
                                     Your Full Name
                                 </x-shop::form.control-group.label>
 
                                 <x-shop::form.control-group.control
                                     type="text"
+                                    id="contact_name"
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#133b63] placeholder-[#6b7280]/60 focus:border-[#2ca7a3] focus:ring-2 focus:ring-[#2ca7a3]/20 transition-all outline-none"
                                     name="name"
                                     rules="required"
@@ -431,12 +432,13 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                                 <!-- Email Address -->
                                 <x-shop::form.control-group>
-                                    <x-shop::form.control-group.label class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
+                                    <x-shop::form.control-group.label for="contact_email" class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
                                         Email Address
                                     </x-shop::form.control-group.label>
 
                                     <x-shop::form.control-group.control
                                         type="email"
+                                        id="contact_email"
                                         class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#133b63] placeholder-[#6b7280]/60 focus:border-[#2ca7a3] focus:ring-2 focus:ring-[#2ca7a3]/20 transition-all outline-none"
                                         name="email"
                                         rules="required|email"
@@ -451,12 +453,13 @@
 
                                 <!-- Phone / WhatsApp -->
                                 <x-shop::form.control-group>
-                                    <x-shop::form.control-group.label class="text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
+                                    <x-shop::form.control-group.label for="contact_phone" class="text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
                                         Phone / WhatsApp <span class="text-[#6b7280] font-normal lowercase">(optional)</span>
                                     </x-shop::form.control-group.label>
 
                                     <x-shop::form.control-group.control
                                         type="text"
+                                        id="contact_phone"
                                         class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#133b63] placeholder-[#6b7280]/60 focus:border-[#2ca7a3] focus:ring-2 focus:ring-[#2ca7a3]/20 transition-all outline-none"
                                         name="contact"
                                         rules="phone"
@@ -471,7 +474,7 @@
 
                             <!-- What Are You Looking For? -->
                             <x-shop::form.control-group class="mb-4">
-                                <x-shop::form.control-group.label class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
+                                <x-shop::form.control-group.label for="looking_for" class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
                                     What Are You Looking For?
                                 </x-shop::form.control-group.label>
 
@@ -533,12 +536,13 @@
 
                             <!-- Message Content -->
                             <x-shop::form.control-group class="mb-5 !mt-7" style="margin-top: 1.75rem;">
-                                <x-shop::form.control-group.label class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
+                                <x-shop::form.control-group.label for="contact_message" class="required text-xs uppercase tracking-wider font-bold text-[#133b63] mb-1.5 block">
                                     Your Message / Inquiry Details
                                 </x-shop::form.control-group.label>
 
                                 <x-shop::form.control-group.control
                                     type="textarea"
+                                    id="contact_message"
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#133b63] placeholder-[#6b7280]/60 focus:border-[#2ca7a3] focus:ring-2 focus:ring-[#2ca7a3]/20 transition-all outline-none"
                                     name="message"
                                     rules="required"
@@ -593,6 +597,7 @@
                     <iframe
                         class="w-full h-80 sm:h-96 border-0"
                         loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
                         src="https://maps.google.com/maps?q=Classic%20Knitters%20Pvt.%20Ltd.%2C%20Shed%20No%201%20%26%202%2C%20Survey%20No%20342%2C%20ALEAP%20Industrial%20Estate%2C%20Gajularamaram%2C%20Road%20Number%2010%2C%20Pragathi%20Nagar%2C%20Hyderabad%2C%20Telangana%20500090&t=m&z=16&output=embed&iwloc=near"
                         title="Classic Knitters Pvt. Ltd., Shed No 1 & 2, Survey No 342, ALEAP Industrial Estate, Gajularamaram, Road Number 10, Pragathi Nagar, Hyderabad, Telangana - 500090"
                         aria-label="Classic Knitters Pvt. Ltd., Shed No 1 & 2, Survey No 342, ALEAP Industrial Estate, Gajularamaram, Road Number 10, Pragathi Nagar, Hyderabad, Telangana - 500090"

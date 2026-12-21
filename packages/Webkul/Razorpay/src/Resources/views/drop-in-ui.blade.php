@@ -18,7 +18,7 @@
             .loader {
                 border: 5px solid #f3f3f3;
                 border-radius: 50%;
-                border-top: 5px solid #F37254;
+                border-top: 5px solid #2ca7a3;
                 width: 50px;
                 height: 50px;
                 animation: spin 1s linear infinite;

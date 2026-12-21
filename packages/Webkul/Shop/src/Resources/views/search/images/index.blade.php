@@ -41,6 +41,7 @@
             />
 
             <img
+                v-if="uploadedImageUrl"
                 id="uploaded-image-url"
                 class="hidden"
                 :src="uploadedImageUrl"

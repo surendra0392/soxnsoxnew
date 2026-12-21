@@ -5,7 +5,9 @@ namespace Webkul\Core\Exceptions;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as BaseHandler;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
 
@@ -57,15 +59,24 @@ class Handler extends BaseHandler
         $this->renderable(function (HttpException $exception, Request $request) {
             $namespace = $request->is(config('app.admin_url').'/*') ? 'admin' : 'shop';
 
-            $errorCode = in_array($exception->getStatusCode(), [401, 403, 404, 503])
-                ? $exception->getStatusCode()
+            $rawStatus = $exception->getStatusCode();
+
+            $errorCode = in_array($rawStatus, [401, 403, 404, 503])
+                ? $rawStatus
                 : 500;
 
             if ($request->wantsJson()) {
+                $jsonStatus = in_array($rawStatus, [401, 403, 404, 405, 419, 422, 429, 503])
+                    ? $rawStatus
+                    : 500;
+                $titleKey = "{$namespace}::app.errors.{$jsonStatus}.title";
+                $descKey = "{$namespace}::app.errors.{$jsonStatus}.description";
+                $statusText = Response::$statusTexts[$jsonStatus] ?? 'Error';
+
                 return response()->json([
-                    'error' => trans("{$namespace}::app.errors.{$errorCode}.title"),
-                    'description' => trans("{$namespace}::app.errors.{$errorCode}.description"),
-                ], $errorCode);
+                    'error' => Lang::has($titleKey) ? trans($titleKey) : "{$jsonStatus} {$statusText}",
+                    'description' => Lang::has($descKey) ? trans($descKey) : ($exception->getMessage() ?: $statusText),
+                ], $jsonStatus);
             }
 
             $viewPath = "{$namespace}::errors.{$errorCode}";
@@ -101,7 +112,7 @@ class Handler extends BaseHandler
             if ($request->wantsJson()) {
                 return response()->json([
                     'error' => trans("{$namespace}::app.errors.{$errorCode}.title"),
-                    'description' => trans("{$namespace}::app.shop.errors.{$errorCode}.description"),
+                    'description' => trans("{$namespace}::app.errors.{$errorCode}.description"),
                 ], $errorCode);
             }
 

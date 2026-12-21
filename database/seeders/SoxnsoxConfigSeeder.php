@@ -333,7 +333,7 @@ class SoxnsoxConfigSeeder extends Seeder
             // Shipping Carriers: Flat Rate (channel: default, locale: en)
             [
                 'code' => 'sales.carriers.flatrate.active',
-                'value' => '1',
+                'value' => '0',
                 'channel_code' => 'default',
                 'locale_code' => null,
             ],
@@ -365,7 +365,7 @@ class SoxnsoxConfigSeeder extends Seeder
             // Shipping Carriers: Free Shipping (channel: default, locale: en)
             [
                 'code' => 'sales.carriers.free.active',
-                'value' => '1',
+                'value' => '0',
                 'channel_code' => 'default',
                 'locale_code' => null,
             ],

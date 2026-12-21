@@ -152,7 +152,7 @@ class SoxnsoxSEOSeeder extends Seeder
                 'meta_description' => 'Ultra-breathable daily bamboo socks engineered for warm climates. Superior micro-ventilation prevents sweat buildup and keeps feet fresh all day long.',
                 'meta_keywords' => 'breathable socks, daily socks, lightweight bamboo socks, summer socks india',
             ],
-            'anti-slip-grip-socks' => [
+            'diabetic-friendly-bamboo-socks' => [
                 'meta_title' => 'Diabetic Friendly Bamboo Crew Socks | Doctor Approved | SOX N SOX',
                 'meta_description' => 'Medical-grade diabetic friendly bamboo socks with non-binding wide honeycomb top, hand-linked seamless toes, terry cushioned sole, and antimicrobial defense.',
                 'meta_keywords' => 'diabetic socks, medical socks, non binding socks, seamless socks diabetic, doctor recommended socks',
@@ -232,6 +232,45 @@ class SoxnsoxSEOSeeder extends Seeder
                 'meta_description' => $cSeo['meta_description'],
                 'meta_keywords' => $cSeo['meta_keywords'],
             ]);
+        }
+
+        // 6. Legacy Slug 301 Redirects (Diabetic Friendly Bamboo Socks)
+        $legacyRewrites = [
+            [
+                'entity_type' => 'product',
+                'request_path' => 'anti-slip-grip-socks',
+                'target_path' => 'diabetic-friendly-bamboo-socks',
+                'redirect_type' => 301,
+                'locale' => 'en',
+            ],
+            [
+                'entity_type' => 'product',
+                'request_path' => 'shop/performance/anti-slip-grip-socks',
+                'target_path' => 'diabetic-friendly-bamboo-socks',
+                'redirect_type' => 301,
+                'locale' => 'en',
+            ],
+            [
+                'entity_type' => 'product',
+                'request_path' => 'shop/medical-socks/anti-slip-grip-socks',
+                'target_path' => 'diabetic-friendly-bamboo-socks',
+                'redirect_type' => 301,
+                'locale' => 'en',
+            ],
+        ];
+
+        foreach ($legacyRewrites as $rewrite) {
+            DB::table('url_rewrites')->updateOrInsert(
+                [
+                    'entity_type' => $rewrite['entity_type'],
+                    'request_path' => $rewrite['request_path'],
+                    'locale' => $rewrite['locale'],
+                ],
+                [
+                    'target_path' => $rewrite['target_path'],
+                    'redirect_type' => $rewrite['redirect_type'],
+                ]
+            );
         }
     }
 }

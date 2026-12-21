@@ -148,18 +148,18 @@
                         .then((response) => {
                             this.isStoring = false;
 
-                            this.$emit('coupon-applied');
-                  
-                            this.$emitter.emit('add-flash', { type: 'success', message: response.data.message });
-
-                            this.$refs.couponModel.toggle();
+                            this.$refs.couponModel.close();
 
                             resetForm();
+
+                            this.$emit('coupon-applied');
+
+                            this.$emitter.emit('add-flash', { type: 'success', message: response.data.message });
                         })
                         .catch((error) => {
                             this.isStoring = false;
 
-                            this.$refs.couponModel.toggle();
+                            this.$refs.couponModel.close();
 
                             if ([400, 422].includes(error.response?.request?.status ?? error.response?.status)) {
                                 this.$emitter.emit('add-flash', { type: 'warning', message: error.response?.data?.message || '@lang('shop::app.checkout.coupon.invalid')' });

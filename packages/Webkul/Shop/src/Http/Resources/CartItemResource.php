@@ -33,6 +33,7 @@ class CartItemResource extends JsonResource
             'discount_amount' => $this->discount_amount,
             'formatted_discount_amount' => core()->formatPrice($this->discount_amount),
             'base_image' => $this->getTypeInstance()->getBaseImage($this),
+            'product_category_slug' => $this->product?->categories?->filter(fn ($c) => $c->id != 1)->last()?->slug ?? 'socks',
             'product_url_key' => $this->product?->url_key,
             'options' => $this->formatAdditionalAttributes(),
             'can_change_qty' => $this->product ? $this->product->getTypeInstance()->showQuantityBox() : false,

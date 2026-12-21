@@ -587,7 +587,7 @@ class SoxnsoxCatalogSeeder extends Seeder
             6 => [
                 'sku' => 'soxnsox-anti-slip-grip-socks',
                 'name' => 'Diabetic Friendly Bamboo Socks',
-                'url_key' => 'anti-slip-grip-socks',
+                'url_key' => 'diabetic-friendly-bamboo-socks',
                 'short_desc' => 'Premium bamboo diabetic-friendly socks designed to provide gentle comfort, improved breathability, reduced pressure, and all-day freshness for sensitive feet.',
                 'description' => '<h3>Gentle Comfort For Sensitive Feet</h3>
 <h6>Designed with soft bamboo fabric, a gentle non-binding top, seamless comfort, and breathable construction to support everyday foot comfort.</h6>

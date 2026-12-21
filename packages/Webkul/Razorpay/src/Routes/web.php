@@ -15,12 +15,3 @@ Route::controller(RazorpayController::class)
 
         Route::post('webhook', 'webhook')->name('razorpay.payment.webhook');
     });
-
-Route::controller(RazorpayController::class)
-    ->middleware(['web', 'customer', 'throttle:30,1'])
-    ->prefix('api')
-    ->group(function () {
-        Route::post('create-order', 'createOrderApi')->name('razorpay.api.create_order');
-
-        Route::post('verify-payment', 'verifyPaymentApi')->name('razorpay.api.verify_payment');
-    });

@@ -175,7 +175,7 @@
 
                                             <!-- Item Image -->
                                             <a
-                                                :href="'{{ route('shop.products.view', ['category' => 'socks', 'slug' => ':slug']) }}'.replace(':slug', item.product_url_key)"
+                                                :href="'{{ route('shop.products.view', ['category' => ':cat', 'slug' => ':slug']) }}'.replace(':cat', item.product_category_slug || 'socks').replace(':slug', item.product_url_key)"
                                                 class="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-soxnsox-border/70 overflow-hidden flex items-center justify-center"
                                             >
                                                 <img
@@ -193,7 +193,7 @@
 
                                                 <h3 class="font-display text-base sm:text-lg font-bold text-[#133b63] leading-snug">
                                                     <a
-                                                        :href="'{{ route('shop.products.view', ['category' => 'socks', 'slug' => ':slug']) }}'.replace(':slug', item.product_url_key)"
+                                                        :href="'{{ route('shop.products.view', ['category' => ':cat', 'slug' => ':slug']) }}'.replace(':cat', item.product_category_slug || 'socks').replace(':slug', item.product_url_key)"
                                                         class="hover:text-[#1d5b8f] transition-colors"
                                                     >
                                                         @{{ item.name }}

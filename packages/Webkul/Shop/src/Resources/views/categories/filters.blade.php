@@ -282,7 +282,7 @@
                                     <label
                                         class="icon-uncheck peer-checked:icon-check-box cursor-pointer text-2xl text-navyBlue peer-checked:text-navyBlue max-sm:text-xl"
                                         role="checkbox"
-                                        aria-checked="false"
+                                        :aria-checked="isOptionApplied(option.id) ? 'true' : 'false'"
                                         :aria-label="option.name"
                                         :aria-labelledby="`label_${instanceUid}_option_${option.id}`"
                                         tabindex="0"
@@ -464,9 +464,14 @@
                     this.filters.applied = {};
 
                     /**
-                     * Clearing child components. Improvisation needed here.
+                     * Clearing child components.
                      */
-                    this.$refs.filterItemComponent.forEach((filterItem) => {
+                    const items = this.$refs.filterItemComponent;
+                    const itemList = Array.isArray(items) ? items : (items ? [items] : []);
+
+                    itemList.forEach((filterItem) => {
+                        filterItem.$data.searchQuery = '';
+
                         if (filterItem.filter.type === 'price') {
                             filterItem.$data.appliedValues = null;
                         } else {
@@ -535,6 +540,16 @@
 
 
             methods: {
+                isOptionApplied(optionId) {
+                    if (! Array.isArray(this.appliedValues)) {
+                        return false;
+                    }
+
+                    const normalized = String(optionId);
+
+                    return this.appliedValues.some((val) => String(val) === normalized);
+                },
+
                 applyValue($event) {
                     if (this.filter.type === 'price') {
                         this.appliedValues = $event;

@@ -7,9 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
-use Razorpay\Api\Errors\Error as RazorpayApiError;
 use Webkul\Checkout\Facades\Cart;
 use Webkul\Checkout\Repositories\CartRepository;
 use Webkul\Razorpay\Payment\RazorpayPayment;
@@ -38,123 +36,6 @@ class RazorpayController extends Controller
         protected InvoiceRepository $invoiceRepository,
         protected CartRepository $cartRepository,
     ) {}
-
-    /**
-     * Create a Razorpay order via JSON API.
-     */
-    public function createOrderApi(Request $request): JsonResponse
-    {
-        $validator = Validator::make($request->all(), [
-            'amount' => ['required', 'integer', 'min:'.RazorpayPayment::MIN_AMOUNT_PAISE],
-            'currency' => ['sometimes', 'string', 'size:3'],
-            'receipt' => ['nullable', 'string', 'max:40'],
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'message' => $validator->errors()->first(),
-                'errors' => $validator->errors(),
-            ], 400);
-        }
-
-        if (! $this->razorpayPayment->hasValidCredentials()) {
-            return response()->json([
-                'message' => 'Razorpay authentication credentials are not configured.',
-            ], 401);
-        }
-
-        $validated = $validator->validated();
-
-        try {
-            $order = $this->razorpayPayment->createOrderFromAmount(
-                (int) $validated['amount'],
-                $validated['currency'] ?? 'INR',
-                $validated['receipt'] ?? null
-            );
-
-            return response()->json([
-                'order_id' => $order['order_id'],
-                'amount' => $order['amount'],
-                'currency' => $order['currency'],
-            ]);
-        } catch (\InvalidArgumentException $e) {
-            return response()->json([
-                'message' => $e->getMessage(),
-            ], 400);
-        } catch (RazorpayApiError $e) {
-            report($e);
-
-            $status = (int) $e->getHttpStatusCode();
-
-            if ($status === 401) {
-                return response()->json([
-                    'message' => 'Razorpay authentication failed.',
-                ], 401);
-            }
-
-            return response()->json([
-                'message' => 'Razorpay order creation failed.',
-            ], 500);
-        } catch (\Throwable $e) {
-            report($e);
-
-            if ((int) $e->getCode() === 401) {
-                return response()->json([
-                    'message' => 'Razorpay authentication failed.',
-                ], 401);
-            }
-
-            return response()->json([
-                'message' => 'Razorpay order creation failed.',
-            ], 500);
-        }
-    }
-
-    /**
-     * Verify Razorpay Checkout payment signature via JSON API.
-     */
-    public function verifyPaymentApi(Request $request): JsonResponse
-    {
-        $validator = Validator::make($request->all(), [
-            'razorpay_order_id' => ['required', 'string'],
-            'razorpay_payment_id' => ['required', 'string'],
-            'razorpay_signature' => ['required', 'string'],
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'verified' => false,
-                'message' => $validator->errors()->first(),
-                'errors' => $validator->errors(),
-            ], 400);
-        }
-
-        if (! $this->razorpayPayment->hasValidCredentials()) {
-            return response()->json([
-                'verified' => false,
-                'message' => 'Razorpay authentication credentials are not configured.',
-            ], 401);
-        }
-
-        $validated = $validator->validated();
-
-        if (! $this->razorpayPayment->verifySignature(
-            $validated['razorpay_order_id'],
-            $validated['razorpay_payment_id'],
-            $validated['razorpay_signature']
-        )) {
-            return response()->json([
-                'verified' => false,
-                'message' => 'Payment signature mismatch.',
-            ], 400);
-        }
-
-        return response()->json([
-            'verified' => true,
-            'order_id' => $validated['razorpay_order_id'],
-            'payment_id' => $validated['razorpay_payment_id'],
-        ]);
-    }
 
     /**
      * Redirects to checkout.
@@ -415,16 +296,16 @@ class RazorpayController extends Controller
      */
     public function webhook(Request $request): JsonResponse
     {
-        $webhookSignature = $request->header('X-Razorpay-Signature');
-        $webhookSecret = config('services.razorpay.webhook_secret') ?? $this->razorpayPayment->getApiSecret();
+        $webhookSignature = (string) $request->header('X-Razorpay-Signature', '');
+        $webhookSecret = trim((string) config('services.razorpay.webhook_secret', ''));
 
         $rawBody = $request->getContent();
 
-        if (! $webhookSecret) {
+        if ($webhookSecret === '') {
             return response()->json(['status' => 'webhook_secret_not_configured'], 500);
         }
 
-        if (! $webhookSignature) {
+        if ($webhookSignature === '') {
             return response()->json(['status' => 'missing_signature'], 400);
         }
 
@@ -442,19 +323,34 @@ class RazorpayController extends Controller
         }
 
         $paymentEntity = $payload['payload']['payment']['entity'] ?? null;
-        $cartId = $paymentEntity['notes']['cart_id'] ?? null;
+        $orderEntity = $payload['payload']['order']['entity'] ?? null;
 
-        if (! $cartId) {
+        if (! is_array($paymentEntity) || empty($paymentEntity['id']) || empty($paymentEntity['order_id'])) {
+            return response()->json(['status' => 'invalid_payload'], 200);
+        }
+
+        if (strtolower((string) ($paymentEntity['status'] ?? '')) !== self::PAYMENT_CAPTURED) {
+            return response()->json(['status' => 'payment_not_captured'], 200);
+        }
+
+        $cartId = $paymentEntity['notes']['cart_id'] ?? $orderEntity['notes']['cart_id'] ?? null;
+        $orderNoteCartId = $orderEntity['notes']['cart_id'] ?? null;
+
+        if (! $cartId || ! ctype_digit((string) $cartId)) {
             return response()->json(['status' => 'cart_not_found'], 200);
         }
 
-        $cart = $this->cartRepository->find($cartId);
+        if ($orderNoteCartId !== null && (int) $orderNoteCartId !== (int) $cartId) {
+            return response()->json(['status' => 'cart_id_mismatch'], 200);
+        }
+
+        $cart = $this->cartRepository->find((int) $cartId);
 
         if (! $cart || ! $cart->is_active || $cart->payment?->method !== 'razorpay') {
             return response()->json(['status' => 'cart_inactive'], 200);
         }
 
-        $existingOrder = $this->orderRepository->findOneWhere(['cart_id' => $cartId]);
+        $existingOrder = $this->orderRepository->findOneWhere(['cart_id' => $cart->id]);
 
         if ($existingOrder) {
             return response()->json(['status' => 'order_already_exists', 'order_id' => $existingOrder->id], 200);
@@ -464,16 +360,43 @@ class RazorpayController extends Controller
         Cart::collectTotals();
         $cart = Cart::getCart() ?? $cart;
 
+        if ($cart->haveStockableItems() && ! $cart->selected_shipping_rate && $cart->shipping_address) {
+            $collected = Shipping::collectRates();
+            $allRates = collect($collected['shippingMethods'] ?? [])->flatMap(fn ($group) => $group['rates'] ?? []);
+            $matchingRate = $cart->shipping_method
+                ? $allRates->firstWhere('method', $cart->shipping_method)
+                : null;
+            $fallbackRate = $matchingRate
+                ?: $allRates->first(fn ($rate) => (float) ($rate->base_price ?? 0) === 0.0)
+                ?: $allRates->first();
+
+            if ($fallbackRate) {
+                Cart::saveShippingMethod($fallbackRate->method);
+                Cart::collectTotals();
+                $cart = Cart::getCart() ?? $cart;
+            }
+        }
+
+        if (($cart->haveStockableItems() && ! $cart->selected_shipping_rate) || Cart::hasError()) {
+            logger()->critical('Razorpay webhook received captured payment for invalid cart.', [
+                'cart_id' => $cart->id,
+                'razorpay_order_id' => $paymentEntity['order_id'] ?? null,
+                'razorpay_payment_id' => $paymentEntity['id'] ?? null,
+            ]);
+
+            return response()->json(['status' => 'cart_has_error'], 200);
+        }
+
         $expectedAmountPaise = (int) round((float) $cart->base_grand_total * 100);
         $expectedCurrency = strtoupper((string) ($cart->base_currency_code ?? core()->getBaseCurrencyCode()));
         $paidAmountPaise = (int) ($paymentEntity['amount'] ?? 0);
         $paidCurrency = strtoupper((string) ($paymentEntity['currency'] ?? ''));
 
-        if ($paidCurrency !== $expectedCurrency || $paidAmountPaise < $expectedAmountPaise) {
+        if ($paidCurrency !== $expectedCurrency || $paidAmountPaise !== $expectedAmountPaise) {
             return response()->json(['status' => 'amount_mismatch'], 200);
         }
 
-        $order = Cache::lock("razorpay_order_{$cartId}", 15)->block(10, function () use ($cart, $paymentEntity) {
+        $order = Cache::lock("razorpay_order_{$cart->id}", 15)->block(10, function () use ($cart, $paymentEntity) {
             $existing = $this->orderRepository->findOneWhere(['cart_id' => $cart->id]);
 
             if ($existing) {

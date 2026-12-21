@@ -1136,7 +1136,6 @@
             Skip to main content
         </a>
 
-        <!-- Built With Bagisto -->
         <div id="app" class="min-h-screen flex flex-col">
             <!-- Flash Message Blade Component -->
             <x-shop::flash-group />

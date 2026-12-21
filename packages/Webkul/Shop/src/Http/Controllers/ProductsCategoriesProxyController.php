@@ -243,6 +243,32 @@ class ProductsCategoriesProxyController extends Controller
             return view('shop::products.view', compact('product'));
         }
 
+        $legacyRewrite = $this->urlRewriteRepository->findOneWhere([
+            'entity_type' => 'product',
+            'request_path' => 'shop/'.$categorySlug.'/'.$targetProductSlug,
+            'locale' => app()->getLocale(),
+        ]) ?: $this->urlRewriteRepository->findOneWhere([
+            'entity_type' => 'product',
+            'request_path' => $targetProductSlug,
+            'locale' => app()->getLocale(),
+        ]);
+
+        if ($legacyRewrite) {
+            $targetPath = ltrim((string) $legacyRewrite->target_path, '/');
+            $targetProduct = $this->productRepository
+                ->setSearchEngine($searchEngine ?? 'database')
+                ->findBySlug($targetPath);
+
+            if ($targetProduct) {
+                return redirect()->route('shop.products.view', [
+                    'category' => $this->getProductPrimaryCategorySlug($targetProduct),
+                    'slug' => $targetProduct->url_key,
+                ], $legacyRewrite->redirect_type);
+            }
+
+            return redirect()->to($legacyRewrite->target_path, $legacyRewrite->redirect_type);
+        }
+
         abort(404);
     }
 

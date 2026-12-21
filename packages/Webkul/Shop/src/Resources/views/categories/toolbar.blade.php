@@ -52,7 +52,10 @@
                 <!-- Product Pagination Limit -->
                 <div class="flex items-center gap-6">
                     <!-- Product Pagination Limit -->
-                    <x-shop::dropdown position="bottom-right">
+                    <x-shop::dropdown
+                        class="z-[30]"
+                        position="bottom-right"
+                    >
                         <x-slot:toggle>
                             <!-- Dropdown Toggler -->
                             <button class="flex w-full max-w-[140px] cursor-pointer items-center justify-between gap-3 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-[#133b63] shadow-sm transition-all hover:border-[#2ca7a3] hover:shadow-md focus:border-[#2ca7a3] max-md:w-[110px] max-md:border-0 max-md:px-2.5">

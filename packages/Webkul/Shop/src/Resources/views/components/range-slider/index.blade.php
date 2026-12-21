@@ -162,9 +162,15 @@
                         } else {
                             this.maxRange = this.minRange + this.gap;
                         }
-                    } else {
-                        this.handleProgressBar();
                     }
+
+                    const isWholeStep = this.allowedMaxRange - Math.floor(this.allowedMaxRange) === 0;
+                    if (isWholeStep) {
+                        this.minRange = Math.max(this.allowedMinRange, Math.round(this.minRange));
+                        this.maxRange = Math.min(this.allowedMaxRange, Math.round(this.maxRange));
+                    }
+
+                    this.handleProgressBar();
                 },
 
                 handleProgressBar() {

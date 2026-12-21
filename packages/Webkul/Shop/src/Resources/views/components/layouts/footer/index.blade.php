@@ -182,7 +182,7 @@
     </div>
 
     <!-- Bottom Bar -->
-    <div class="pt-5 pb-16 sm:py-5" style="background-color: #0b1e32 !important; border-top: 1px solid rgba(44, 167, 163, 0.2) !important;">
+    <div class="pt-5 pb-32 sm:py-5" style="background-color: #0b1e32 !important; border-top: 1px solid rgba(44, 167, 163, 0.2) !important;">
         <div class="site-container flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="color: rgba(245, 247, 250, 0.65) !important;">
             {!! view_render_event('bagisto.shop.layout.footer.footer_text.before') !!}
 

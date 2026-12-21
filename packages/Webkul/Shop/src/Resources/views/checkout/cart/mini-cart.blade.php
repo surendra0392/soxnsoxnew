@@ -116,7 +116,7 @@
                             {!! view_render_event('bagisto.shop.checkout.mini-cart.drawer.content.image.before') !!}
 
                             <a
-                                :href="'{{ route('shop.products.view', ['category' => 'socks', 'slug' => ':slug']) }}'.replace(':slug', item.product_url_key)"
+                                :href="'{{ route('shop.products.view', ['category' => ':cat', 'slug' => ':slug']) }}'.replace(':cat', item.product_category_slug || 'socks').replace(':slug', item.product_url_key)"
                                 class="shrink-0 w-20 h-20 sm:w-22 sm:h-22 rounded-xl bg-white border border-[#e5e7eb] overflow-hidden flex items-center justify-center"
                             >
                                 <img
@@ -134,7 +134,7 @@
                                     {!! view_render_event('bagisto.shop.checkout.mini-cart.drawer.content.name.before') !!}
 
                                     <a
-                                        :href="'{{ route('shop.products.view', ['category' => 'socks', 'slug' => ':slug']) }}'.replace(':slug', item.product_url_key)"
+                                        :href="'{{ route('shop.products.view', ['category' => ':cat', 'slug' => ':slug']) }}'.replace(':cat', item.product_category_slug || 'socks').replace(':slug', item.product_url_key)"
                                         class="font-display text-sm sm:text-[15px] font-bold text-[#133b63] hover:text-[#1d5b8f] transition-colors line-clamp-2 leading-snug"
                                     >
                                         @{{ item.name }}
