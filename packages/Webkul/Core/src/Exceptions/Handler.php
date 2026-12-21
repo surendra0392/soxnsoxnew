@@ -128,18 +128,6 @@ class Handler extends BaseHandler
                 ], $errorCode);
             }
 
-            if ($rawStatus === 419) {
-                session()->flash('warning', 'Your session expired. Please try again.');
-
-                $fallback = $namespace === 'admin'
-                    ? route('admin.session.create')
-                    : route('shop.home.index');
-
-                return redirect()
-                    ->back(302, [], $fallback)
-                    ->withInput($request->except(['password', 'password_confirmation', '_token']));
-            }
-
             $viewPath = "{$namespace}::errors.{$errorCode}";
 
             if (! view()->exists($viewPath)) {
