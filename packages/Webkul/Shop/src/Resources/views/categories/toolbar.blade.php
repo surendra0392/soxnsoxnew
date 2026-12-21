@@ -13,12 +13,12 @@
     >
         <div>
             <!-- Desktop Toolbar -->
-            <div class="flex justify-between max-md:hidden">
+            <div class="relative z-20 flex justify-between max-md:hidden">
                 {!! view_render_event('bagisto.shop.categories.toolbar.filter.before') !!}
 
                 <!-- Product Sorting Filters -->
                 <x-shop::dropdown
-                    class="z-[1]"
+                    class="z-[30]"
                     position="bottom-left"
                 >
                     <x-slot:toggle>

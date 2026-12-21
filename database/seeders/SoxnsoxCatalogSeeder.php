@@ -320,7 +320,9 @@ class SoxnsoxCatalogSeeder extends Seeder
         Category::fixTree();
 
         // Enable Price (11), Color (23), and Pack Size filterable attributes for all categories
-        foreach (array_merge([$rootId], array_values($categoryIds)) as $cId) {
+        $allFilterCatIds = array_merge([$rootId], array_values($categoryIds));
+        DB::table('category_filterable_attributes')->whereIn('category_id', $allFilterCatIds)->delete();
+        foreach ($allFilterCatIds as $cId) {
             foreach ([11, $colorAttrId, $packSizeAttrId] as $filterAttrId) {
                 DB::table('category_filterable_attributes')->insert([
                     'category_id' => $cId,

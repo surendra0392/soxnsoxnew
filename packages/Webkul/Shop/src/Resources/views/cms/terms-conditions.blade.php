@@ -268,7 +268,7 @@
                     </p>
                     <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600">
                         <li>
-                            <strong class="text-[#133b63]">Free Shipping:</strong> Automatically applied on all orders with a subtotal of <strong class="text-[#133b63]">₹499 or above</strong> across India. Orders below ₹499 incur a flat ₹50 express delivery fee.
+                            <strong class="text-[#133b63]">Free Shipping:</strong> Automatically applied on all orders with a post-discount subtotal of <strong class="text-[#133b63]">₹499 or above</strong> across India. Orders below ₹499 incur a flat ₹60 express delivery fee for Andhra Pradesh &amp; Telangana, or ₹100 for the rest of India.
                         </li>
                         <li>
                             <strong class="text-[#133b63]">Title &amp; Risk:</strong> Title and risk of loss for products pass to you upon delivery confirmation by the courier carrier at your specified destination address.

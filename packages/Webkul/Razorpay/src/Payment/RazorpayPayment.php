@@ -282,7 +282,7 @@ class RazorpayPayment extends Payment
             'description' => $this->getMerchantDescription(),
             'image' => $this->getImage(),
             'order_id' => $razorpayOrder['id'] ?? $razorpayOrder['order_id'],
-            'theme_color' => '#0041FF',
+            'theme_color' => '#133b63',
             'prefill' => [
                 'name' => $cart->billing_address?->name,
                 'email' => $cart->billing_address?->email,
@@ -354,7 +354,17 @@ class RazorpayPayment extends Payment
                 return false;
             }
 
-            return true;
+            if ($status === 'authorized') {
+                $captured = $api->payment->fetch($paymentId)->capture([
+                    'amount' => $expectedAmountPaise,
+                    'currency' => $expectedCurrency,
+                ]);
+                $capturedData = is_array($captured) ? $captured : $captured->toArray();
+
+                return strtolower((string) ($capturedData['status'] ?? '')) === 'captured';
+            }
+
+            return $status === 'captured';
         } catch (\Throwable $e) {
             report($e);
 

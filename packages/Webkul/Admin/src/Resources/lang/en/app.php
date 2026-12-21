@@ -4,7 +4,7 @@ return [
     'users' => [
         'sessions' => [
             'email' => 'Email Address',
-            'forget-password-link' => 'Forget Password ?',
+            'forget-password-link' => 'Forgot Password?',
             'password' => 'Password',
             'powered-by-description' => 'Powered by <a href="https://ovoll.in/" target="_blank" class="text-[#205132] hover:underline">ovoll</a>.',
             'submit-btn' => 'Sign In',
@@ -13,11 +13,11 @@ return [
         'forget-password' => [
             'create' => [
                 'email' => 'Registered Email',
-                'email-not-exist' => 'Email Not Exists',
-                'page-title' => 'Forget Password',
+                'email-not-exist' => 'Email does not exist',
+                'page-title' => 'Forgot Password',
                 'powered-by-description' => 'Powered by <a href="https://ovoll.in/" target="_blank" class="text-[#205132] hover:underline">ovoll</a>.',
                 'reset-link-sent' => 'Reset Password link sent',
-                'sign-in-link' => 'Back to Sign In ?',
+                'sign-in-link' => 'Back to Sign In',
                 'submit-btn' => 'Reset',
                 'title' => 'Recover Password',
             ],

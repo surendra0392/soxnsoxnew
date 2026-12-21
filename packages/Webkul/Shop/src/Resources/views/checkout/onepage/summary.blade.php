@@ -66,25 +66,25 @@
 
     <!-- Cart Totals Breakdown -->
     <div class="border-t border-soxnsox-border/60 pt-4 space-y-3 text-xs sm:text-sm">
-        <!-- Original Price (MRP) when discount exists -->
-        <div class="flex justify-between items-center text-xs text-[#64748b]" v-if="cart.has_discount">
+        <!-- Original Price (MRP) when product-level discount exists -->
+        <div class="flex justify-between items-center text-xs text-[#64748b]" v-if="cart.product_discount && parseFloat(cart.product_discount) > 0.01">
             <span>Original Price (MRP)</span>
             <span class="line-through font-medium">@{{ cart.formatted_regular_sub_total }}</span>
         </div>
 
         <!-- Discount Savings Row -->
-        <div class="flex justify-between items-center text-xs font-semibold text-[#1d5b8f]" v-if="cart.has_discount">
+        <div class="flex justify-between items-center text-xs font-semibold text-[#1d5b8f]" v-if="cart.product_discount && parseFloat(cart.product_discount) > 0.01">
             <span class="inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-tag text-xs"></i>
-                Discount & Savings
+                Product Discount & Savings
             </span>
-            <span>- @{{ cart.formatted_total_discount }}</span>
+            <span>- @{{ cart.formatted_product_discount }}</span>
         </div>
 
         <!-- Sub Total -->
         {!! view_render_event('bagisto.shop.checkout.onepage.summary.sub_total.before') !!}
 
-        <div class="flex justify-between items-center text-soxnsox-slate" :class="{'pt-1 border-t border-[#e5e7eb]/60': cart.has_discount}">
+        <div class="flex justify-between items-center text-soxnsox-slate" :class="{'pt-1 border-t border-[#e5e7eb]/60': cart.product_discount && parseFloat(cart.product_discount) > 0.01}">
             <span>@lang('shop::app.checkout.onepage.summary.sub-total')</span>
 
             <span class="font-semibold text-soxnsox-charcoal">

@@ -66,7 +66,7 @@ class SoxnsoxShipping extends AbstractShipping
         }
 
         $cartWeight = 0.0;
-        $cartSubTotal = (float) ($cart->base_sub_total ?? 0);
+        $cartSubTotal = max(0.0, (float) ($cart->base_sub_total ?? 0) - (float) ($cart->base_discount_amount ?? 0));
 
         foreach ($cart->items as $item) {
             $cartWeight += (float) ($item->weight ?? 0) * $item->quantity;

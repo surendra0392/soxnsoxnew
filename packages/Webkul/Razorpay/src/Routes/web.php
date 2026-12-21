@@ -17,7 +17,7 @@ Route::controller(RazorpayController::class)
     });
 
 Route::controller(RazorpayController::class)
-    ->middleware(['api', 'throttle:30,1'])
+    ->middleware(['web', 'customer', 'throttle:30,1'])
     ->prefix('api')
     ->group(function () {
         Route::post('create-order', 'createOrderApi')->name('razorpay.api.create_order');

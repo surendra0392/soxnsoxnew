@@ -210,13 +210,24 @@
                                 </tr>
                                 <tr>
                                     <td class="py-4 px-4 sm:px-6 font-semibold text-[#133b63]">
-                                        Below ₹499.00 (e.g. Single Pair)
+                                        Below ₹499.00 — Andhra Pradesh &amp; Telangana
                                     </td>
                                     <td class="py-4 px-4 sm:px-6">
                                         Standard Express Courier Delivery
                                     </td>
                                     <td class="py-4 px-4 sm:px-6 font-semibold text-slate-800 text-right">
-                                        ₹50.00 Flat Rate
+                                        ₹60.00 Flat Rate
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 sm:px-6 font-semibold text-[#133b63]">
+                                        Below ₹499.00 — Rest of India
+                                    </td>
+                                    <td class="py-4 px-4 sm:px-6">
+                                        Standard Express Courier Delivery
+                                    </td>
+                                    <td class="py-4 px-4 sm:px-6 font-semibold text-slate-800 text-right">
+                                        ₹100.00 Flat Rate
                                     </td>
                                 </tr>
                             </tbody>

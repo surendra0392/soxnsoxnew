@@ -465,13 +465,13 @@ class SoxnsoxConfigSeeder extends Seeder
             ],
             [
                 'code' => 'sales.payment_methods.razorpay.test_client_id',
-                'value' => (string) (config('services.razorpay.key_id') ?: config('services.razorpay.key') ?: ''),
+                'value' => (string) (config('services.razorpay.key_id') ?: ''),
                 'channel_code' => 'default',
                 'locale_code' => null,
             ],
             [
                 'code' => 'sales.payment_methods.razorpay.test_client_secret',
-                'value' => (string) (config('services.razorpay.key_secret') ?: config('services.razorpay.secret') ?: ''),
+                'value' => (string) (config('services.razorpay.key_secret') ?: ''),
                 'channel_code' => 'default',
                 'locale_code' => null,
             ],

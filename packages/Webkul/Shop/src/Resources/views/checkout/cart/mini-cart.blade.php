@@ -68,10 +68,10 @@
                             </div>
                         @endif
 
-                        <!-- Dynamic Complimentary Shipping Progress Bar -->
+                        <!-- Dynamic Complimentary Shipping Progress Bar (Post-Discount Subtotal) -->
                         <div class="pt-2" v-if="cart?.items?.length">
                             <!-- Unlocked -->
-                            <div class="p-2.5 rounded-xl bg-[#e6f8f7] border border-[#b6e6e3] flex items-center justify-between text-[11px] font-bold text-[#208a86]" v-if="parseFloat(cart.sub_total || 0) >= 499">
+                            <div class="p-2.5 rounded-xl bg-[#e6f8f7] border border-[#b6e6e3] flex items-center justify-between text-[11px] font-bold text-[#208a86]" v-if="Math.max(0, parseFloat(cart.sub_total || 0) - parseFloat(cart.discount_amount || 0)) >= 499">
                                 <span class="flex items-center gap-1.5">
                                     <i class="fa-solid fa-truck-fast text-xs"></i>
                                     <i class="fa-solid fa-gift text-xs"></i>
@@ -85,12 +85,12 @@
                                 <div class="flex items-center justify-between text-[#133b63] font-medium">
                                     <span class="flex items-center gap-1.5">
                                         <i class="fa-solid fa-truck-fast text-[#1d5b8f] text-xs"></i>
-                                        <span>Add <strong class="text-[#1d5b8f] font-bold">₹@{{ (499 - parseFloat(cart.sub_total || 0)).toFixed(0) }}</strong> for <strong>Free Shipping</strong></span>
+                                        <span>Add <strong class="text-[#1d5b8f] font-bold">₹@{{ (499 - Math.max(0, parseFloat(cart.sub_total || 0) - parseFloat(cart.discount_amount || 0))).toFixed(0) }}</strong> for <strong>Free Shipping</strong></span>
                                     </span>
-                                    <span class="text-[10px] font-bold text-[#1d5b8f] px-2 py-0.5 rounded-full bg-[#e9f2fa]">@{{ Math.round((parseFloat(cart.sub_total || 0) / 499) * 100) }}%</span>
+                                    <span class="text-[10px] font-bold text-[#1d5b8f] px-2 py-0.5 rounded-full bg-[#e9f2fa]">@{{ Math.min(100, Math.round((Math.max(0, parseFloat(cart.sub_total || 0) - parseFloat(cart.discount_amount || 0)) / 499) * 100)) }}%</span>
                                 </div>
                                 <div class="w-full bg-[#e5e7eb] h-1.5 rounded-full overflow-hidden">
-                                    <div style="background: linear-gradient(90deg, #1d5b8f 0%, #2ca7a3 100%); height: 100%; border-radius: 9999px; transition: width 0.5s ease-out;" :style="'width: ' + Math.min(100, Math.round((parseFloat(cart.sub_total || 0) / 499) * 100)) + '%'"></div>
+                                    <div style="background: linear-gradient(90deg, #1d5b8f 0%, #2ca7a3 100%); height: 100%; border-radius: 9999px; transition: width 0.5s ease-out;" :style="'width: ' + Math.min(100, Math.round((Math.max(0, parseFloat(cart.sub_total || 0) - parseFloat(cart.discount_amount || 0)) / 499) * 100)) + '%'"></div>
                                 </div>
                             </div>
                         </div>

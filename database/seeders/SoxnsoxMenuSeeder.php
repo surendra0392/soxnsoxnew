@@ -37,31 +37,31 @@ class SoxnsoxMenuSeeder extends Seeder
                 'type' => 'custom',
                 'id' => 'custom_shop_products',
                 'title' => 'Products',
-                'url' => url('/products'),
+                'url' => '/products',
             ],
             [
                 'type' => 'cms',
                 'id' => 'about-us',
                 'title' => 'About Us',
-                'url' => url('/page/about-us'),
+                'url' => '/page/about-us',
             ],
             [
                 'type' => 'cms',
                 'id' => 'why-choose-us',
                 'title' => 'Why Choose Us',
-                'url' => url('/page/why-choose-us'),
+                'url' => '/page/why-choose-us',
             ],
             [
                 'type' => 'cms',
                 'id' => 'how-it-works',
                 'title' => 'How It Works',
-                'url' => url('/page/how-it-works'),
+                'url' => '/page/how-it-works',
             ],
             [
                 'type' => 'custom',
                 'id' => 'custom_contact',
                 'title' => 'Contact Us',
-                'url' => url('/contact-us'),
+                'url' => '/contact-us',
             ],
         ];
 
