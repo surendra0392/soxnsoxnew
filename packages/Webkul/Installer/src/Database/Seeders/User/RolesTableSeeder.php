@@ -15,17 +15,15 @@ class RolesTableSeeder extends Seeder
      */
     public function run($parameters = [])
     {
-        DB::table('admins')->delete();
-
-        DB::table('roles')->delete();
-
         $defaultLocale = $parameters['default_locale'] ?? config('app.locale');
 
-        DB::table('roles')->insert([
-            'id' => 1,
-            'name' => trans('installer::app.seeders.user.roles.name', [], $defaultLocale),
-            'description' => trans('installer::app.seeders.user.roles.description', [], $defaultLocale),
-            'permission_type' => 'all',
-        ]);
+        DB::table('roles')->updateOrInsert(
+            ['id' => 1],
+            [
+                'name' => trans('installer::app.seeders.user.roles.name', [], $defaultLocale),
+                'description' => trans('installer::app.seeders.user.roles.description', [], $defaultLocale),
+                'permission_type' => 'all',
+            ]
+        );
     }
 }

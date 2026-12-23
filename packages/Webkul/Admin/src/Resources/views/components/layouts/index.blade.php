@@ -354,7 +354,15 @@
             size = size || 80;
             rounded = rounded !== false;
             name = (name || 'U').trim();
-            const initial = name.charAt(0).toUpperCase() || 'U';
+            const rawInitial = (Array.from(name)[0] || 'U').toUpperCase();
+            const safeInitial = encodeURIComponent(
+                rawInitial
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;')
+            );
             const palette = [
                 '#133b63', '#2ca7a3', '#d97706', '#059669',
                 '#7c3aed', '#2563eb', '#dc2626', '#db2777',
@@ -369,12 +377,8 @@
             const rx = rounded ? '50%' : '20%';
             const fontSize = Math.round(size * 0.48);
             const encodedColor = encodeURIComponent(color);
-            return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${size} ${size}' width='${size}' height='${size}'><rect width='${size}' height='${size}' rx='${rx}' fill='${encodedColor}'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Plus Jakarta Sans, -apple-system, sans-serif' font-size='${fontSize}' font-weight='700'>${initial}</text></svg>`;
+            return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${size} ${size}' width='${size}' height='${size}'><rect width='${size}' height='${size}' rx='${rx}' fill='${encodedColor}'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Plus Jakarta Sans, -apple-system, sans-serif' font-size='${fontSize}' font-weight='700'>${safeInitial}</text></svg>`;
         };
-
-        if (typeof app !== 'undefined' && app.config) {
-            app.config.globalProperties.getSoxnsoxAvatar = window.getSoxnsoxAvatar;
-        }
 
         /**
          * Load event, the purpose of using the event is to mount the application
@@ -383,6 +387,10 @@
          * called in the last.
          */
         window.addEventListener("load", function(event) {
+            if (typeof app !== 'undefined' && app.config) {
+                app.config.globalProperties.getSoxnsoxAvatar = window.getSoxnsoxAvatar;
+            }
+
             app.mount("#app");
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();

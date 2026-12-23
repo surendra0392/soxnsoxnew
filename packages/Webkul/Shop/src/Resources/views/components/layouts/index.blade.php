@@ -1188,6 +1188,36 @@
 
         {!! view_render_event('bagisto.shop.layout.vue-app-mount.before') !!}
         <script>
+            window.getSoxnsoxAvatar = function(name, size, rounded) {
+                size = size || 80;
+                rounded = rounded !== false;
+                name = (name || 'U').trim();
+                const rawInitial = (Array.from(name)[0] || 'U').toUpperCase();
+                const safeInitial = encodeURIComponent(
+                    rawInitial
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;')
+                );
+                const palette = [
+                    '#133b63', '#2ca7a3', '#d97706', '#059669',
+                    '#7c3aed', '#2563eb', '#dc2626', '#db2777',
+                    '#ea580c', '#0891b2', '#4f46e5', '#0d9488'
+                ];
+                let hash = 0;
+                const lower = name.toLowerCase();
+                for (let i = 0; i < lower.length; i++) {
+                    hash = lower.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                const color = palette[Math.abs(hash) % palette.length];
+                const rx = rounded ? '50%' : '20%';
+                const fontSize = Math.round(size * 0.48);
+                const encodedColor = encodeURIComponent(color);
+                return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${size} ${size}' width='${size}' height='${size}'><rect width='${size}' height='${size}' rx='${rx}' fill='${encodedColor}'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Plus Jakarta Sans, -apple-system, sans-serif' font-size='${fontSize}' font-weight='700'>${safeInitial}</text></svg>`;
+            };
+
             /**
              * Mount the application as soon as the DOM is ready instead of waiting
              * for the `load` event. All `Vue` components are registered through
@@ -1197,6 +1227,10 @@
              * avoids blocking the storefront behind every image/font download.
              */
             function mountApp() {
+                if (typeof app !== 'undefined' && app.config) {
+                    app.config.globalProperties.getSoxnsoxAvatar = window.getSoxnsoxAvatar;
+                }
+
                 app.mount("#app");
             }
 
@@ -1294,32 +1328,6 @@
                     });
                 }, 1200);
             });
-
-            window.getSoxnsoxAvatar = function(name, size, rounded) {
-                size = size || 80;
-                rounded = rounded !== false;
-                name = (name || 'U').trim();
-                const initial = name.charAt(0).toUpperCase() || 'U';
-                const palette = [
-                    '#133b63', '#2ca7a3', '#d97706', '#059669',
-                    '#7c3aed', '#2563eb', '#dc2626', '#db2777',
-                    '#ea580c', '#0891b2', '#4f46e5', '#0d9488'
-                ];
-                let hash = 0;
-                const lower = name.toLowerCase();
-                for (let i = 0; i < lower.length; i++) {
-                    hash = lower.charCodeAt(i) + ((hash << 5) - hash);
-                }
-                const color = palette[Math.abs(hash) % palette.length];
-                const rx = rounded ? '50%' : '20%';
-                const fontSize = Math.round(size * 0.48);
-                const encodedColor = encodeURIComponent(color);
-                return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${size} ${size}' width='${size}' height='${size}'><rect width='${size}' height='${size}' rx='${rx}' fill='${encodedColor}'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Plus Jakarta Sans, -apple-system, sans-serif' font-size='${fontSize}' font-weight='700'>${initial}</text></svg>`;
-            };
-
-            if (typeof app !== 'undefined' && app.config) {
-                app.config.globalProperties.getSoxnsoxAvatar = window.getSoxnsoxAvatar;
-            }
         </script>
         <!-- Progressive Web App (PWA) Component -->
         <x-shop::pwa />

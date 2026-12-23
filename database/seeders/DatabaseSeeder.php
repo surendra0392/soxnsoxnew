@@ -14,8 +14,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // 1. Run Base Bagisto Core Architecture & System Seeders
-        $this->call(BagistoDatabaseSeeder::class);
+        // 1. Run Base Bagisto Core Architecture & System Seeders (never seed a default admin user)
+        $this->call(BagistoDatabaseSeeder::class, false, [
+            'parameters' => [
+                'skip_admin_creation' => true,
+            ],
+        ]);
 
         // 2. Run SOX N SOX Storefront Configuration & Content Seeders
         $this->call(SoxnsoxConfigSeeder::class);
