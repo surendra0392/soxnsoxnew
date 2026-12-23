@@ -142,7 +142,7 @@ Route::get('offline', [HomeController::class, 'offline'])
 
 Route::post('contact-us/send-mail', [HomeController::class, 'sendContactUsMail'])
     ->name('shop.home.contact_us.send_mail')
-    ->middleware('cache.response');
+    ->middleware('throttle:5,1');
 
 /**
  * Store front search.

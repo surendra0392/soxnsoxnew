@@ -91,7 +91,7 @@ class HomeController extends Controller
 
             session()->flash('success', trans('shop::app.home.thanks-for-contact'));
         } catch (\Exception $e) {
-            session()->flash('error', $e->getMessage());
+            session()->flash('error', trans('shop::app.search.images.index.something-went-wrong'));
 
             report($e);
         }

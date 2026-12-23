@@ -96,12 +96,8 @@
                 </div>
             </div>
 
-            <!-- Powered By -->
-            <div class="text-sm font-normal">
-                @lang('admin::app.users.sessions.powered-by-description', [
-                    'bagisto' => '<a class="text-[#133b63] hover:underline" href="https://bagisto.com/en/">Bagisto</a>',
-                    'webkul' => '<a class="text-[#133b63] hover:underline" href="https://webkul.com/">Webkul</a>',
-                ])
+            <div class="text-xs sm:text-sm text-slate-500 text-center">
+                &copy; {{ date('Y') }} <strong>{{ config('app.name', 'SOXNSOX') }}</strong> — <span class="text-[#133b63] font-semibold">India's Premier Bamboo & Diabetic Socks</span>. All rights reserved.
             </div>
         </div>
     </div>

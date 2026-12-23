@@ -297,7 +297,6 @@
 <body class="h-full bg-[#F8FAFC] text-slate-900 font-sans antialiased">
     {!! view_render_event('bagisto.admin.layout.body.before') !!}
 
-    <!-- Built With Bagisto -->
     <div
         id="app"
         class="h-full"

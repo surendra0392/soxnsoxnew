@@ -147,7 +147,6 @@
                                         :name="`mass_action_select_record_${record.product_review_id}`"
                                         :value="record.product_review_id"
                                         v-model="applied.massActions.indices"
-                                        @change="setCurrentSelectionMode"
                                     >
 
                                     <label

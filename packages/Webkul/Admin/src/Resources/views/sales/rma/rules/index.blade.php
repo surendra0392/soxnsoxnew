@@ -71,7 +71,6 @@
                                     :value="record.id"
                                     class="peer hidden"
                                     v-model="applied.massActions.indices"
-                                    @change="setCurrentSelectionMode"
                                 >
 
                                 <label
